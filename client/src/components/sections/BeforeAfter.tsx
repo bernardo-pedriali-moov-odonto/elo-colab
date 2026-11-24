@@ -5,7 +5,7 @@ import { siteConfig, whatsappUrl } from "@/config/siteConfig";
 
 const rooms = [
   { name: "Consultório Âmbar", badge: "MAIOR · COM MESA", image: "sala-ambar.jpg", description: "Ambiente mais amplo, equipado com mesa dedicada para acolhimento, anamnese e apresentação de planos de tratamento. Ideal para consultas mais longas, reabilitações e atendimentos que pedem espaço adicional.", message: siteConfig.whatsappMessages.amber, number: "01" },
-  { name: "Consultório Bronze", badge: "COMPACTO · SEM MESA", image: "sala-bronze.jpg", description: "Consultório enxuto e altamente funcional, sem mesa, projetado para máxima ergonomia, fluidez e objetividade em procedimentos clínicos do dia a dia.", message: siteConfig.whatsappMessages.bronze, number: "02" },
+  { name: "Consultório Bronze", badge: "COMPACTO · COM MESA", image: "sala-bronze.jpg", description: "Consultório enxuto e altamente funcional, equipado com mesa, projetado para máxima ergonomia, fluidez e objetividade em procedimentos clínicos do dia a dia.", message: siteConfig.whatsappMessages.bronze, number: "02" },
 ];
 export function BeforeAfter() {
   return <section id="results" data-nav-theme="light" className="bg-[#F7F5F2] py-24 md:py-32">
