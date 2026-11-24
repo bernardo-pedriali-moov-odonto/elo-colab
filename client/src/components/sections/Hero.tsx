@@ -15,7 +15,7 @@ export function Hero() {
     <section id="hero" data-nav-theme="light" className="relative overflow-hidden bg-[#F7F5F2]">
       <div className="relative pt-28 md:pt-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#514B46] md:hidden">
-        <img src="/images/hero-clinica.jpg" alt="" loading="eager" decoding="async" className="h-full w-full object-cover object-center" />
+        <img src="/images/hero-clinica.jpg" alt="" loading="eager" decoding="async" className="h-full w-full object-cover object-center opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#514B46]/55 via-[#514B46]/75 to-[#514B46]/90" />
       </div>
       <div className="section-shell relative grid min-h-[calc(100svh-7rem)] grid-cols-1 items-center gap-12 pb-10 md:min-h-[650px] md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] md:gap-16 md:pb-20">
