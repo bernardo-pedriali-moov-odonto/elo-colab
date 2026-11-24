@@ -14,3 +14,9 @@ O Consultório Bronze tem mesa.
 **Why:** O usuário corrigiu explicitamente a informação do prompt original, que dizia “sem mesa”.
 
 **How to apply:** Em futuras revisões de conteúdo, não reintroduzir a informação “sem mesa” do prompt anexado.
+
+No botão flutuante à direita, usar o ícone reconhecível do WhatsApp como imagem com transparência e manter as cores existentes.
+
+**Why:** O usuário repetiu que o símbolo genérico de mensagem não atendia ao pedido de um ícone do WhatsApp “como se fosse um png”.
+
+**How to apply:** Não substituir a marca do WhatsApp por um balão de conversa genérico em ajustes desse botão.
