@@ -14,7 +14,7 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
 export default function Home() {
   return (
-    <main className="min-h-screen font-sans">
+    <main className="min-h-[100dvh] font-sans">
       <Navbar />
       <div className="relative">
         <Hero />

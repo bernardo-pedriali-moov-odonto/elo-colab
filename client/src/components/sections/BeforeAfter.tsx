@@ -1,174 +1,21 @@
-import { KeyboardEvent, PointerEvent, useRef, useState } from "react";
-import { ChevronsUpDown } from "lucide-react";
+import { ArrowUpRight, MoveUpRight } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
+import { AssetPlaceholder } from "@/components/sections/AssetPlaceholder";
+import { siteConfig, whatsappUrl } from "@/config/siteConfig";
 
-import beforeOne from "@assets/Captura_de_Tela_2026-09-05_às_10.26.20_1788614785006.png";
-import afterOne from "@assets/Captura_de_Tela_2026-09-05_às_10.29.23_1788614976380.png";
-import beforeTwo from "@assets/Captura_de_Tela_2026-09-05_às_10.27.24_1788614868555.png";
-import afterTwo from "@assets/Captura_de_Tela_2026-09-05_às_10.27.25_1788614983019.png";
-import beforeThree from "@assets/Design_sem_nome_(7)_1792069313137.jpg";
-import afterThree from "@assets/Design_sem_nome_(8)_1792069365334.jpg";
-
-const cases = [
-  { before: beforeOne, after: afterOne, label: "Clareamento" },
-  { before: beforeTwo, after: afterTwo, label: "Lentes em resina" },
-  { before: beforeThree, after: afterThree, label: "Protocolo" },
+const rooms = [
+  { name: "Consultório Âmbar", badge: "MAIOR · COM MESA", image: "sala-ambar.jpg", description: "Ambiente mais amplo, equipado com mesa dedicada para acolhimento, anamnese e apresentação de planos de tratamento. Ideal para consultas mais longas, reabilitações e atendimentos que pedem espaço adicional.", message: siteConfig.whatsappMessages.amber, number: "01" },
+  { name: "Consultório Bronze", badge: "COMPACTO · SEM MESA", image: "sala-bronze.jpg", description: "Consultório enxuto e altamente funcional, sem mesa, projetado para máxima ergonomia, fluidez e objetividade em procedimentos clínicos do dia a dia.", message: siteConfig.whatsappMessages.bronze, number: "02" },
 ];
-
-interface ComparisonProps {
-  before: string;
-  after: string;
-  label: string;
-}
-
-function VerticalComparison({ before, after, label }: ComparisonProps) {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState(50);
-  const [dragging, setDragging] = useState(false);
-
-  const updateFromPointer = (event: PointerEvent<HTMLDivElement>) => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    const bounds = frame.getBoundingClientRect();
-    const nextPosition = ((event.clientY - bounds.top) / bounds.height) * 100;
-    setPosition(Math.min(92, Math.max(8, nextPosition)));
-  };
-
-  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setDragging(true);
-    updateFromPointer(event);
-  };
-
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (dragging) updateFromPointer(event);
-  };
-
-  const handlePointerEnd = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    setDragging(false);
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setPosition((current) => Math.max(8, current - 5));
-    }
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setPosition((current) => Math.min(92, current + 5));
-    }
-    if (event.key === "Home") {
-      event.preventDefault();
-      setPosition(8);
-    }
-    if (event.key === "End") {
-      event.preventDefault();
-      setPosition(92);
-    }
-  };
-
-  return (
-    <article>
-      <div
-        ref={frameRef}
-        role="slider"
-        tabIndex={0}
-        aria-label={`${label}: comparar antes e depois`}
-        aria-valuemin={8}
-        aria-valuemax={92}
-        aria-valuenow={Math.round(position)}
-        aria-valuetext={`${Math.round(position)}% da imagem de antes visível`}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerEnd}
-        onPointerCancel={handlePointerEnd}
-        onKeyDown={handleKeyDown}
-        className={`relative aspect-[2/1] touch-none select-none overflow-hidden rounded-[22px] border border-[#EFDCB5]/20 bg-[#171411] outline-none ring-offset-4 ring-offset-[#211d19] transition focus-visible:ring-2 focus-visible:ring-[#EFDCB5] ${
-          dragging ? "cursor-grabbing" : "cursor-row-resize"
-        }`}
-      >
-        <img
-          src={after}
-          alt={`${label}, resultado depois do tratamento`}
-          className="absolute inset-0 h-full w-full object-contain"
-          draggable={false}
-        />
-
-        <div
-          className="absolute inset-x-0 top-0 overflow-hidden"
-          style={{ height: `${position}%` }}
-          aria-hidden="true"
-        >
-          <img
-            src={before}
-            alt=""
-            className="absolute inset-x-0 top-0 h-[calc(10000%/var(--comparison-position))] min-h-full w-full object-contain"
-            style={
-              {
-                "--comparison-position": position,
-                height: `${10000 / position}%`,
-              } as React.CSSProperties
-            }
-            draggable={false}
-          />
-        </div>
-
-        <span className="absolute left-4 top-4 rounded-full bg-[#211d19]/75 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#EFEEEB] backdrop-blur-sm">
-          Antes
-        </span>
-        <span className="absolute right-4 top-4 rounded-full border border-[#EFDCB5]/70 bg-[#211d19]/80 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-[#EFDCB5] backdrop-blur-sm">
-          {label}
-        </span>
-        <span className="absolute bottom-4 right-4 rounded-full bg-[#EFDCB5] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#3f3730]">
-          Depois
-        </span>
-
-        <div
-          className="pointer-events-none absolute inset-x-0 z-10 h-px bg-[#EFDCB5] shadow-[0_0_18px_rgba(239,220,181,0.65)]"
-          style={{ top: `${position}%` }}
-        >
-          <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#EFDCB5] bg-[#EFDCB5] text-[#3f3730] shadow-[0_8px_24px_rgba(33,29,25,0.28)]">
-            <ChevronsUpDown size={18} strokeWidth={1.5} />
-          </span>
-        </div>
-      </div>
-      <p className="mt-4 text-center text-[10px] uppercase tracking-[0.2em] text-[#EFEEEB]/55">{label}</p>
-    </article>
-  );
-}
-
 export function BeforeAfter() {
-  return (
-    <section id="results" data-nav-theme="dark" className="bg-[#211d19] py-24 text-[#EFEEEB] md:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <FadeIn className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#EFDCB5]">
-            Transformações reais
-          </span>
-          <h2 className="display-serif mt-4 text-4xl font-normal leading-[1.05] text-[#EFEEEB] md:text-6xl">
-            Arraste para ver
-            <span className="block italic text-[#EFDCB5]">cada resultado.</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#EFEEEB]/65 md:text-base">
-            Mova a divisão para cima ou para baixo e compare cada transformação.
-          </p>
-        </FadeIn>
-
-        <div className="grid gap-8 md:grid-cols-3 md:gap-5">
-          {cases.map((item, index) => (
-            <FadeIn key={item.label} delay={index * 0.1}>
-              <VerticalComparison {...item} />
-            </FadeIn>
-          ))}
-        </div>
-
-        <p className="mx-auto mt-12 max-w-3xl text-center text-[10px] leading-relaxed tracking-[0.08em] text-[#EFEEEB]/40">
-          Imagens de casos reais autorizados. Os resultados variam de acordo com as características e necessidades de cada paciente.
-        </p>
-      </div>
-    </section>
-  );
+  return <section id="results" data-nav-theme="light" className="bg-[#F7F5F2] py-24 md:py-32">
+    <div className="section-shell">
+      <FadeIn className="mb-12 grid gap-5 md:mb-16 md:grid-cols-[1fr_.7fr] md:items-end"><div><span className="editorial-label">OS CONSULTÓRIOS</span><h2 className="section-title mt-4 max-w-2xl">Dois ambientes desenhados para o seu <em className="italic text-[#B28A67]">ritmo de atendimento.</em></h2></div><p className="max-w-md text-sm leading-7 text-[#7A7069] md:justify-self-end">Locação flexível por hora ou por período. Espaços preparados para dentistas de todas as especialidades.</p></FadeIn>
+      <div className="grid gap-6 md:grid-cols-2">{rooms.map((room, index) => <FadeIn key={room.name} delay={index * .1}><article className="overflow-hidden border border-[#D0C7BE] bg-[#F7F5F2]">
+        <AssetPlaceholder filename={room.image} label={room.name} alt={`Fotografia do ${room.name}`} className="aspect-[1.55/1]" />
+        <div className="p-6 md:p-9"><div className="flex items-start justify-between gap-4"><div><span className="text-[10px] tracking-[.2em] text-[#B28A67]">{room.number} / 02</span><h3 className="mt-2 text-3xl">{room.name}</h3></div><span className="mt-1 bg-[#E8E4DF] px-3 py-2 text-[8px] tracking-[.15em] text-[#514B46]">{room.badge}</span></div><p className="mt-5 max-w-xl text-sm leading-7 text-[#7A7069]">{room.description}</p><a href={whatsappUrl(room.message)} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-3 border-b border-[#B28A67] pb-2 text-[9px] uppercase tracking-[.15em] text-[#514B46] hover:text-[#B28A67]">Consultar disponibilidade · Sala {index === 0 ? "Âmbar" : "Bronze"} <MoveUpRight size={14} /></a></div>
+      </article></FadeIn>)}</div>
+      <div className="mt-10 flex items-center justify-between border-t border-[#D0C7BE] pt-5 text-[10px] uppercase tracking-[.16em] text-[#7A7069]"><span>Locação flexível · Por hora ou por período</span><a href="#contact" className="inline-flex items-center gap-2 text-[#514B46] hover:text-[#B28A67]">Agendar visita <ArrowUpRight size={14} /></a></div>
+    </div>
+  </section>;
 }

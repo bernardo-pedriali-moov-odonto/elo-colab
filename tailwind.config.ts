@@ -11,6 +11,12 @@ export default {
         sm: ".1875rem", /* 3px */
       },
       colors: {
+        bronze: "#B28A67",
+        "off-white": "#F7F5F2",
+        "cinza-claro": "#E8E4DF",
+        taupe: "#D0C7BE",
+        "cinza-medio": "#7A7069",
+        grafite: "#514B46",
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",

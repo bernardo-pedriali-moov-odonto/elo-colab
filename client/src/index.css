@@ -9,58 +9,56 @@
     --font-sans: 'DM Sans', sans-serif;
     --font-display: 'Cormorant Garamond', serif;
     --font-serif: 'Libre Baskerville', serif;
-
-    /* Hadiant palette — shell, sand, champagne */
-    --background: 42 28% 96%; /* #EFEEEB */
-    --foreground: 29 25% 22%;
-    
-    --card: 39 42% 91%;
-    --card-foreground: 29 25% 22%;
-    
-    --primary: 39 65% 82%; /* #EFDCB5 */
-    --primary-foreground: 29 25% 22%;
-    
-    --secondary: 34 24% 87%;
-    --secondary-foreground: 29 25% 22%;
-    
-    --muted: 42 20% 92%;
-    --muted-foreground: 29 12% 43%;
-    
-    --accent: 37 53% 58%;
-    --accent-foreground: 29 25% 22%;
-    
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 29 25% 22% / 0.15;
-    --input: 29 25% 22% / 0.22;
-    --ring: 37 53% 58%;
-
+    /* ELO CoLab official palette */
+    --elo-bronze: #B28A67;
+    --elo-off-white: #F7F5F2;
+    --elo-light-gray: #E8E4DF;
+    --elo-taupe: #D0C7BE;
+    --elo-mid-gray: #7A7069;
+    --elo-graphite: #514B46;
+    --background: 36 23% 96%;
+    --foreground: 27 7% 30%;
+    --card: 36 23% 96%;
+    --card-foreground: 27 7% 30%;
+    --primary: 27 32% 55%;
+    --primary-foreground: 36 23% 96%;
+    --secondary: 30 13% 89%;
+    --secondary-foreground: 27 7% 30%;
+    --muted: 30 13% 89%;
+    --muted-foreground: 25 7% 45%;
+    --accent: 27 32% 55%;
+    --accent-foreground: 36 23% 96%;
+    --destructive: 27 32% 55%;
+    --destructive-foreground: 36 23% 96%;
+    --border: 31 15% 79%;
+    --input: 31 15% 79%;
+    --ring: 27 32% 55%;
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 29 25% 22%;
-    --foreground: 42 28% 96%;
-    --card: 29 20% 26%;
-    --card-foreground: 42 28% 96%;
-    --primary: 39 65% 82%;
-    --primary-foreground: 29 25% 22%;
-    --secondary: 29 20% 28%;
-    --secondary-foreground: 42 28% 96%;
-    --muted: 29 18% 30%;
-    --muted-foreground: 39 25% 78%;
-    --accent: 37 53% 58%;
-    --accent-foreground: 29 25% 22%;
-    --border: 42 28% 96% / 0.18;
-    --input: 42 28% 96% / 0.24;
-    --ring: 39 65% 82%;
+    --background: 27 7% 30%;
+    --foreground: 36 23% 96%;
+    --card: 27 7% 30%;
+    --card-foreground: 36 23% 96%;
+    --primary: 27 32% 55%;
+    --primary-foreground: 36 23% 96%;
+    --secondary: 25 7% 45%;
+    --secondary-foreground: 36 23% 96%;
+    --muted: 25 7% 45%;
+    --muted-foreground: 30 13% 89%;
+    --accent: 27 32% 55%;
+    --accent-foreground: 36 23% 96%;
+    --border: 31 15% 79% / 0.3;
+    --input: 31 15% 79% / 0.35;
+    --ring: 27 32% 55%;
   }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
   
   body {
@@ -71,11 +69,15 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-sans);
-    @apply tracking-[-0.04em] text-[#3f3730];
+    @apply tracking-[-0.035em] text-[#514B46];
+  }
+
+  h1 em, h2 em, h3 em {
+    font-family: var(--font-display);
   }
 
   ::selection {
-    background: hsl(var(--accent));
+    background: #B28A67;
     color: hsl(var(--foreground));
   }
 }
@@ -84,26 +86,17 @@
   .text-balance {
     text-wrap: balance;
   }
-  .gold-gradient {
-    background: linear-gradient(135deg, #EFDCB5 0%, #B8874A 100%);
-  }
-  .gold-text-gradient {
-    background: linear-gradient(135deg, #B8874A 0%, #EFDCB5 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
   .editorial-label {
-    @apply text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9a6e3e];
+    @apply text-[10px] font-medium uppercase tracking-[0.24em] text-[#B28A67];
   }
 
   .section-title {
-    @apply text-4xl font-medium leading-[1.06] md:text-6xl;
+    @apply text-4xl font-normal leading-[1.06] md:text-6xl;
   }
 
   .soft-grid {
-    background-image: linear-gradient(rgba(63, 55, 48, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(63, 55, 48, 0.08) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(81, 75, 70, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(81, 75, 70, 0.08) 1px, transparent 1px);
     background-size: 42px 42px;
   }
 
@@ -112,11 +105,11 @@
     isolation: isolate;
     overflow: hidden;
     background:
-      radial-gradient(circle at 16% 0%, rgba(239, 220, 181, 0.2) 0%, rgba(239, 220, 181, 0) 36%),
+      radial-gradient(circle at 16% 0%, rgba(208, 199, 190, 0.2) 0%, rgba(208, 199, 190, 0) 36%),
       linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.86));
     border-top: 1px solid rgba(255, 255, 255, 0.78);
     box-shadow:
-      0 -18px 50px rgba(63, 55, 48, 0.08),
+      0 -18px 50px rgba(81, 75, 70, 0.08),
       inset 0 1px 0 rgba(255, 255, 255, 0.62);
     -webkit-backdrop-filter: blur(28px) saturate(118%);
     backdrop-filter: blur(28px) saturate(118%);
@@ -130,8 +123,8 @@
     pointer-events: none;
     opacity: 0.34;
     background-image:
-      radial-gradient(rgba(239, 220, 181, 0.28) 0.7px, transparent 0.7px),
-      radial-gradient(rgba(63, 55, 48, 0.1) 0.7px, transparent 0.7px);
+      radial-gradient(rgba(208, 199, 190, 0.28) 0.7px, transparent 0.7px),
+      radial-gradient(rgba(81, 75, 70, 0.1) 0.7px, transparent 0.7px);
     background-position: 0 0, 7px 7px;
     background-size: 14px 14px;
     mix-blend-mode: soft-light;
@@ -160,37 +153,18 @@
   .display-serif {
     font-family: var(--font-display);
   }
-
-  @keyframes clinic-gallery-marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  .clinic-gallery-marquee {
-    animation: clinic-gallery-marquee 42s linear infinite;
-    will-change: transform;
+  .elo-display { font-family: var(--font-display); }
+  .focus-ring:focus-visible { outline: 2px solid #B28A67; outline-offset: 4px; }
+  .section-shell { @apply mx-auto max-w-7xl px-5 md:px-10; }
+  .section-shell > *, .section-shell .grid > * { min-width: 0; }
+  .image-placeholder {
+    background:
+      linear-gradient(135deg, rgba(208,199,190,.72), rgba(232,228,223,.35)),
+      repeating-linear-gradient(135deg, transparent 0 18px, rgba(122,112,105,.055) 18px 19px);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .clinic-gallery-marquee {
-      animation: none;
-    }
-  }
-
-  @keyframes border-spin {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  .animate-border-spin {
-    animation: border-spin 4s linear infinite;
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
 }

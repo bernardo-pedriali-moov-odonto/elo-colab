@@ -1,38 +1,30 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import brandLogo from "@assets/729648989_17979701607046022_4830402795257935377_n_-_Editado-re_1788614102834.png";
-import brandMark from "@assets/Code_Generated_Image_1788616777320.png";
+import { BrandLogo } from "@/components/BrandLogo";
+import { siteConfig, whatsappUrl } from "@/config/siteConfig";
 
-const whatsapp = "https://wa.me/5585999378716?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Hadiant%20Clinic%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o.";
+const links = [["O Espaço", "#specialist"], ["Consultórios", "#results"], ["Estrutura", "#experience"], ["Lab Digital", "#treatments"], ["Vantagens", "#testimonials"], ["Localização", "#location"]];
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const links = [["A clínica", "#about"], ["Tratamentos", "#treatments"], ["Equipe", "#specialist"], ["Contato", "#contact"]];
-
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
-
-  return <nav className={`sticky left-0 right-0 top-0 z-50 px-5 py-4 transition-[background-color,box-shadow,border-color] duration-500 ease-out md:px-10 ${
-    scrolled
-      ? "border-b border-[#3f3730]/10 bg-[#EFEEEB]/90 shadow-[0_8px_30px_rgba(63,55,48,0.08)] backdrop-blur-md"
-      : "border-b border-transparent bg-[#EFEEEB]"
-  }`}>
-    <div className="mx-auto flex max-w-7xl items-center justify-between">
-      <a href="#hero" aria-label="Hadiant Clinic, início">
-        <img src={brandMark} alt="Hadiant Clinic" className="h-10 w-10 object-contain md:hidden" />
-        <img src={brandLogo} alt="Hadiant Clinic" className="hidden h-16 w-auto object-contain md:block" />
-      </a>
-      <div className="hidden items-center gap-8 md:flex">{links.map(([name, href]) => <a key={name} href={href} className="shine-link text-xs uppercase tracking-[0.13em] text-[#3f3730]/75 hover:text-[#9a6e3e]">{name}</a>)}</div>
-      <a href={whatsapp} target="_blank" rel="noreferrer" className="hidden rounded-full bg-[#3f3730] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#EFDCB5] transition hover:bg-[#9a6e3e] md:block">Agendar avaliação</a>
-      <button className="text-[#3f3730] md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"}>{open ? <X /> : <Menu />}</button>
+  return <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,box-shadow] duration-300 ${scrolled ? "border-[#D0C7BE] bg-[#F7F5F2]/95 shadow-[0_6px_24px_rgba(81,75,70,.07)] backdrop-blur-md" : "border-transparent bg-[#F7F5F2]/85 backdrop-blur-sm"}`}>
+    <nav aria-label="Navegação principal" className="section-shell flex h-[76px] items-center justify-between gap-6">
+      <a href="#hero" aria-label="ELO CoLab, início" className="focus-ring"><BrandLogo variant="horizontal" /></a>
+      <div className="hidden items-center gap-5 xl:flex">{links.map(([label, href]) => <a key={href} href={href} className="shine-link whitespace-nowrap text-[10px] tracking-[.08em] text-[#514B46] hover:text-[#B28A67]">{label}</a>)}</div>
+      <div className="hidden items-center gap-2 lg:flex">
+        <a href={whatsappUrl(siteConfig.whatsappMessages.hero)} target="_blank" rel="noreferrer" className="rounded-sm bg-[#B28A67] px-4 py-3 text-[9px] uppercase tracking-[.12em] text-[#F7F5F2] transition hover:bg-[#9C7756]">Consultar disponibilidade</a>
+        <a href="#contact" className="rounded-sm border border-[#514B46]/50 px-4 py-[11px] text-[9px] uppercase tracking-[.12em] text-[#514B46] transition hover:bg-[#514B46] hover:text-[#F7F5F2]">Agendar visita</a>
+      </div>
+      <button type="button" className="focus-ring rounded-sm p-2 text-[#514B46] lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Fechar menu" : "Abrir menu"}>{open ? <X size={22} /> : <Menu size={22} />}</button>
+    </nav>
+    <div id="mobile-nav" className={`overflow-hidden border-t border-[#D0C7BE] bg-[#F7F5F2] transition-[max-height,opacity] duration-300 lg:hidden ${open ? "max-h-[480px] opacity-100" : "max-h-0 border-transparent opacity-0"}`}>
+      <div className="section-shell pb-5 pt-2">{links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)} className="block border-b border-[#D0C7BE]/70 py-3 text-sm text-[#514B46]">{label}</a>)}<a href="#contact" onClick={() => setOpen(false)} className="mt-4 block bg-[#514B46] p-3 text-center text-[10px] uppercase tracking-[.14em] text-[#F7F5F2]">Agendar visita</a><a href={whatsappUrl(siteConfig.whatsappMessages.hero)} target="_blank" rel="noreferrer" className="mt-3 block text-center text-[10px] uppercase tracking-[.12em] text-[#B28A67]">Consultar disponibilidade pelo WhatsApp</a></div>
     </div>
-    <div className={`${open ? "max-h-96 py-4 opacity-100" : "max-h-0 opacity-0"} overflow-hidden transition-all md:hidden`}>
-      {links.map(([name, href]) => <a key={name} href={href} onClick={() => setOpen(false)} className="block border-t border-[#3f3730]/10 py-4 text-sm text-[#3f3730]">{name}</a>)}
-      <a href={whatsapp} target="_blank" rel="noreferrer" className="mt-2 block rounded-full bg-[#3f3730] px-5 py-3 text-center text-xs uppercase tracking-[0.12em] text-[#EFDCB5]">Agendar avaliação</a>
-    </div>
-  </nav>;
+  </header>;
 }

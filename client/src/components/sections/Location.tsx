@@ -1,114 +1,19 @@
-import { Clock3, Eye, MapPin, Phone } from "lucide-react";
+import { MapPin, MessageCircle } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
-
-const streetViewUrl =
-  "https://www.google.com/local/place/fid/0x7c75b000e90da25:0x5f537c06c679724a/photosphere?iu=https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid%3D1xc_G_YlSYvsBr37k-BqiA%26cb_client%3Dsearch.gws-prod.gps%26yaw%3D255.90361%26pitch%3D0%26thumbfov%3D100%26w%3D0%26h%3D0&ik=CAISFjF4Y19HX1lsU1l2c0JyMzdrLUJxaUE%3D&sa=X";
-
-const mapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=Hadiant+Clinic%2C+R.+Blumenau%2C+360%2C+Eus%C3%A9bio%2C+CE";
-
-const streetViewEmbed =
-  "https://www.google.com/maps/embed?pb=!6m8!1m7!1s1xc_G_YlSYvsBr37k-BqiA!2m2!1d0!2d0!3f255.90361!4f0!5f0.7820865974627469";
-
-const details = [
-  {
-    icon: MapPin,
-    title: "Endereço",
-    content: (
-      <>
-        R. Blumenau, 360 — Shopping Tirol
-        <br />
-        Eusébio, Ceará · 61760-320
-      </>
-    ),
-  },
-  {
-    icon: Clock3,
-    title: "Horário",
-    content: (
-      <>
-        Seg–Sex: 08h às 18h
-        <br />
-        Sábado: 08h às 12h
-      </>
-    ),
-  },
-  {
-    icon: Phone,
-    title: "WhatsApp",
-    content: "(85) 99937-8716",
-  },
-];
+import { siteConfig, whatsappUrl } from "@/config/siteConfig";
 
 export function Location() {
-  return (
-    <section
-      data-nav-theme="light"
-      className="border-t border-[#3f3730]/10 bg-[#EFEEEB] py-24 md:py-32"
-    >
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-8">
-        <FadeIn direction="right">
-          <span className="editorial-label mb-4 block">COMO CHEGAR</span>
-          <h2 className="section-title mb-5 max-w-xl text-[#3f3730]">
-            Fácil de chegar,{" "}
-            <span className="display-serif font-light italic text-[#a98a58]">
-              quando você mais precisa.
-            </span>
-          </h2>
-          <div className="mb-9 h-px w-10 bg-[#c9aa73]" />
-
-          <div className="space-y-7">
-            {details.map(({ icon: Icon, title, content }) => (
-              <div key={title} className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#c9aa73]/45 text-[#a98a58]">
-                  <Icon size={17} strokeWidth={1.5} />
-                </div>
-                <div className="pt-0.5">
-                  <h3 className="mb-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#a98a58]">
-                    {title}
-                  </h3>
-                  <div className="text-sm leading-relaxed text-[#3f3730]/75">{content}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-10 inline-flex items-center gap-3 border border-[#3f3730]/35 px-6 py-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#3f3730] transition hover:border-[#3f3730] hover:bg-[#3f3730] hover:text-white"
-          >
-            <MapPin size={14} />
-            Ver no Google Maps
-            <span aria-hidden="true">→</span>
-          </a>
-        </FadeIn>
-
-        <FadeIn delay={0.15} direction="left">
-          <div className="border border-[#3f3730]/12 bg-white p-2 shadow-[0_20px_60px_rgba(63,55,48,0.09)]">
-            <div className="relative aspect-[4/3] min-h-[360px] overflow-hidden bg-[#d8d3cb] sm:aspect-[16/10]">
-              <iframe
-                src={streetViewEmbed}
-                title="Street View da Hadiant Clinic"
-                className="absolute inset-0 h-full w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
-            <a
-              href={streetViewUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex w-full items-center justify-center gap-2 bg-[#211e1a] px-5 py-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#EFDCB5] transition hover:bg-[#3f3730]"
-            >
-              <Eye size={15} />
-              Ver no Street View
-            </a>
-          </div>
-        </FadeIn>
-      </div>
-    </section>
-  );
+  return <section id="location" data-nav-theme="light" className="border-t border-[#D0C7BE] bg-[#F7F5F2] py-24 md:py-32">
+    <div className="section-shell grid items-center gap-12 lg:grid-cols-[.78fr_1.22fr] lg:gap-20">
+      <FadeIn><span className="editorial-label">LOCALIZAÇÃO E CONTATO</span><h2 className="section-title mt-5 max-w-xl">Agende sua visita no <em className="italic text-[#B28A67]">Brooklin Paulista.</em></h2>
+        <div className="mt-8 flex gap-4 border-t border-[#D0C7BE] pt-6"><MapPin size={19} strokeWidth={1.5} className="mt-1 shrink-0 text-[#B28A67]" /><div><p className="text-sm text-[#514B46]">{siteConfig.address}</p><p className="mt-2 text-xs text-[#7A7069]">{siteConfig.streetAddress}</p><p className="mt-2 text-[10px] text-[#7A7069]">Localização informada por bairro. Endereço e mapa exato aguardam confirmação.</p></div></div>
+        <div className="mt-6 border-t border-[#D0C7BE] pt-6"><p className="text-[9px] uppercase tracking-[.18em] text-[#B28A67]">Atendimento humano</p><p className="mt-2 text-sm leading-6 text-[#7A7069]">Nossa equipe responde sobre agenda, visita e formatos de locação.</p><a href={whatsappUrl(siteConfig.whatsappMessages.contact)} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-3 bg-[#B28A67] px-5 py-4 text-[9px] uppercase tracking-[.15em] text-[#F7F5F2] transition hover:bg-[#9C7756]"><MessageCircle size={15} />Consultar disponibilidade pelo WhatsApp</a><p className="mt-3 text-xs text-[#7A7069]">{siteConfig.whatsappDisplay}</p></div>
+      </FadeIn>
+      <FadeIn delay={.12} direction="left">{siteConfig.mapsEmbedUrl ? <iframe src={siteConfig.mapsEmbedUrl} title="Localização do ELO CoLab" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[420px] w-full border border-[#D0C7BE]" allowFullScreen /> : <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden border border-[#D0C7BE] bg-[#E8E4DF] p-8 md:min-h-[420px]">
+        <div aria-hidden="true" className="absolute inset-0 opacity-50" style={{ backgroundImage: "linear-gradient(30deg, transparent 48%, #D0C7BE 49%, #D0C7BE 50%, transparent 51%),linear-gradient(120deg, transparent 48%, #D0C7BE 49%, #D0C7BE 50%, transparent 51%)", backgroundSize: "92px 92px" }} />
+        <div className="relative max-w-xs border border-[#D0C7BE] bg-[#F7F5F2]/95 p-7 text-center shadow-sm"><MapPin size={22} strokeWidth={1.35} className="mx-auto text-[#B28A67]" /><p className="mt-4 text-[10px] uppercase tracking-[.2em] text-[#514B46]">ELO CoLab</p><p className="mt-2 text-sm text-[#7A7069]">Brooklin Paulista · Zona Sul</p><p className="mt-3 text-[10px] leading-5 text-[#7A7069]">Mapa exato indisponível enquanto o endereço completo não é confirmado.</p></div>
+        <span className="absolute bottom-4 left-4 text-[9px] uppercase tracking-[.15em] text-[#7A7069]">São Paulo · SP</span>
+      </div>}</FadeIn>
+    </div>
+  </section>;
 }

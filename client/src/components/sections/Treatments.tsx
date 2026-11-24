@@ -1,164 +1,18 @@
-import {
-  Activity,
-  Baby,
-  CircleDot,
-  ClipboardCheck,
-  HeartPulse,
-  Layers,
-  ScanFace,
-  ShieldCheck,
-  Sparkles,
-  Stethoscope,
-  Sun,
-  WandSparkles,
-  Waves,
-  Smile,
-  Syringe,
-  Scan,
-} from "lucide-react";
+import { ArrowUpRight, ScanLine, Cuboid, Timer } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
-
-const treatments = [
-  {
-    title: "Avaliação odontológica",
-    description: "Diagnóstico cuidadoso e plano de tratamento individualizado.",
-    icon: ClipboardCheck,
-  },
-  {
-    title: "Prevenção e profilaxia",
-    description: "Limpeza profissional e cuidado contínuo com a saúde bucal.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Clareamento dental",
-    description: "Opções para iluminar o sorriso com segurança e naturalidade.",
-    icon: Sun,
-  },
-  {
-    title: "Resinas e lentes de contato",
-    description: "Soluções estéticas planejadas para valorizar seu sorriso.",
-    icon: Sparkles,
-  },
-  {
-    title: "Restaurações",
-    description: "Recuperação da forma e da função dos dentes.",
-    icon: CircleDot,
-  },
-  {
-    title: "Harmonização orofacial",
-    description: "Procedimentos personalizados para equilíbrio e harmonia facial.",
-    icon: ScanFace,
-  },
-  {
-    title: "Reabilitação oral",
-    description: "Cuidado integrado para recuperar conforto, função e confiança.",
-    icon: Activity,
-  },
-  {
-    title: "Coroas e próteses",
-    description: "Alternativas planejadas para restaurar dentes e sorrisos.",
-    icon: Layers,
-  },
-  {
-    title: "Implantes dentários",
-    description: "Reposição dentária com planejamento individualizado.",
-    icon: Syringe,
-  },
-  {
-    title: "Endodontia",
-    description: "Tratamento dos canais e cuidado para preservar os dentes.",
-    icon: Stethoscope,
-  },
-  {
-    title: "Periodontia",
-    description: "Prevenção e tratamento dos tecidos de suporte dos dentes.",
-    icon: HeartPulse,
-  },
-  {
-    title: "Ortodontia",
-    description: "Correção do posicionamento dos dentes e da mordida.",
-    icon: Scan,
-  },
-  {
-    title: "Alinhadores transparentes",
-    description: "Alternativa discreta para alinhar o sorriso com planejamento.",
-    icon: Waves,
-  },
-  {
-    title: "Odontopediatria",
-    description: "Atenção odontológica acolhedora para crianças.",
-    icon: Baby,
-  },
-  {
-    title: "Cirurgia oral e extrações",
-    description: "Procedimentos cirúrgicos indicados após avaliação clínica.",
-    icon: Smile,
-  },
-  {
-    title: "Placas para bruxismo",
-    description: "Dispositivos personalizados para proteção dos dentes.",
-    icon: WandSparkles,
-  },
-];
+import { siteConfig, whatsappUrl } from "@/config/siteConfig";
 
 export function Treatments() {
-  return (
-    <section
-      id="treatments"
-      data-nav-theme="light"
-      className="relative z-10 bg-[#EFEEEB] py-24 md:py-32"
-    >
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <FadeIn className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <span className="editorial-label mb-4 block">NOSSOS TRATAMENTOS</span>
-          <h2 className="section-title mb-5 text-[#3f3730]">
-            Um cuidado inteiro, pensado para você.
-          </h2>
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#3f3730]/75 md:text-lg">
-            Diferentes procedimentos e especialidades trabalhando juntos para
-            acompanhar seu tratamento em um só lugar.
-          </p>
-        </FadeIn>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {treatments.map(({ title, description, icon: Icon }, index) => (
-            <FadeIn key={title} delay={(index % 4) * 0.06} direction="up">
-              <article className="group h-full min-h-[190px] border border-[#3f3730]/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#B8874A]/50 hover:shadow-[0_16px_36px_rgba(63,55,48,0.08)] md:p-7">
-                <div className="mb-6 flex h-11 w-11 items-center justify-center border border-[#B8874A]/30 bg-[#EFDCB5]/35 text-[#9a6e3e] transition-colors group-hover:bg-[#EFDCB5]">
-                  <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-                </div>
-                <h3 className="mb-2 text-base font-medium text-[#3f3730]">
-                  {title}
-                </h3>
-                <p className="text-xs leading-relaxed text-[#3f3730]/70 md:text-sm">
-                  {description}
-                </p>
-              </article>
-            </FadeIn>
-          ))}
-        </div>
-
-        <FadeIn direction="up" className="mt-12">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-[26px] bg-[#3f3730] p-8 md:flex-row md:items-center md:p-10">
-            <div>
-              <h3 className="mb-2 text-2xl font-medium text-white">
-                Não sabe por onde começar?
-              </h3>
-              <p className="text-sm text-white/75">
-                Agende uma avaliação e converse com nossa equipe.
-              </p>
-            </div>
-            <a
-              href="https://wa.me/5585999378716?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Hadiant%20Clinic%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 rounded-full bg-[#EFDCB5] px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3f3730] transition-colors hover:bg-white"
-            >
-              Falar com a equipe →
-            </a>
-          </div>
-        </FadeIn>
+  return <section id="treatments" data-nav-theme="dark" className="relative overflow-hidden bg-[#514B46] py-24 text-[#F7F5F2] md:py-32">
+    <div className="section-shell relative z-10">
+      <FadeIn className="grid gap-8 md:grid-cols-[1fr_.7fr] md:items-end"><div><span className="text-[10px] uppercase tracking-[.23em] text-[#B28A67]">DIFERENCIAL DA ESTRUTURA</span><h2 className="mt-5 max-w-3xl text-4xl leading-[1.04] text-[#F7F5F2] md:text-6xl">Da cadeira ao laboratório,<br /><em className="text-[#D0C7BE]">no mesmo endereço.</em></h2></div><p className="max-w-md text-sm leading-7 text-[#E8E4DF]">Fluxo digital integrado dentro da clínica para elevar a previsibilidade clínica e encurtar prazos de entrega.</p></FadeIn>
+      <div className="mt-12 grid gap-px border border-[#7A7069]/50 bg-[#7A7069]/50 md:grid-cols-2">
+        <FadeIn><article className="h-full bg-[#514B46] p-7 md:p-10"><ScanLine size={24} strokeWidth={1.35} className="text-[#B28A67]" /><h3 className="mt-6 text-3xl text-[#F7F5F2]">Escaneamento Intraoral</h3><p className="mt-3 max-w-sm text-sm leading-6 text-[#D0C7BE]">Escaneamento orientado pelo objetivo clínico do caso.</p></article></FadeIn>
+        <FadeIn delay={.1}><article className="h-full bg-[#514B46] p-7 md:p-10"><Cuboid size={24} strokeWidth={1.35} className="text-[#B28A67]" /><h3 className="mt-6 text-3xl text-[#F7F5F2]">Impressão 3D de alta precisão</h3><p className="mt-3 max-w-sm text-sm leading-6 text-[#D0C7BE]">Modelos, placas de bruxismo, inlays, onlays e coroas.</p></article></FadeIn>
       </div>
-    </section>
-  );
+      <FadeIn delay={.15}><div className="mt-5 flex flex-col gap-5 border-l-2 border-[#B28A67] bg-[#5A544E] p-6 md:flex-row md:items-center md:justify-between md:p-8"><div className="flex gap-4"><Timer className="mt-1 shrink-0 text-[#B28A67]" size={20} strokeWidth={1.5} /><div><h3 className="font-medium text-[#F7F5F2]">Agilidade no mesmo período</h3><p className="mt-2 max-w-2xl text-sm leading-6 text-[#E8E4DF]">Em casos compatíveis, escaneamento e entrega podem acontecer no mesmo período, mediante agendamento prévio.</p></div></div><a href={whatsappUrl(siteConfig.whatsappMessages.digitalLab)} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-3 bg-[#B28A67] px-5 py-4 text-[9px] uppercase tracking-[.14em] text-[#F7F5F2] transition hover:bg-[#9C7756]">Consultar fluxo digital <ArrowUpRight size={14} /></a></div></FadeIn>
+      <p className="mt-5 text-[10px] text-[#D0C7BE]">Serviços laboratoriais contratados à parte.</p>
+    </div>
+    <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-20 h-[440px] w-[440px] rounded-full border border-[#D0C7BE]/10" />
+  </section>;
 }

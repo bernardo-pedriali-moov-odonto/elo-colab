@@ -1,1 +1,2 @@
-- [Trilho de tratamentos](treatment-scroll-rail.md) — preservar o trilho em tela cheia controlado pelo scroll vertical, com prévia à direita e textos sempre visíveis.
+- [Apresentação de tratamentos](treatment-scroll-rail.md) — grade de cards com ícones e textos visíveis; na adaptação ELO CoLab, seguir o escopo atualizado.
+- [Adaptação ELO CoLab](elo-colab-scope.md) — preservar fontes e sequência de seções atuais; adaptar conteúdo e usar placeholders para fotos e dados pendentes.

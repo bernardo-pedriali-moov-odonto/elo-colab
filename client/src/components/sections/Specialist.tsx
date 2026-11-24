@@ -1,24 +1,20 @@
+import { ArrowUpRight, MapPin, Sparkles, Workflow } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
-import helanoPhoto from "@assets/db665036-7865-4a55-bbdf-d28eb2a83e16.JPG_1788613519827.jpeg";
-import helloysePhoto from "@assets/956A0203.jpg_1788613519831.jpeg";
+
+const pillars = [
+  { icon: MapPin, title: "Localização estratégica", text: "No Brooklin Paulista, Zona Sul de São Paulo: conveniência para você e fácil acesso para seus pacientes." },
+  { icon: Sparkles, title: "Pronto para atender", text: "Estrutura completa, descartáveis da sala e recepção acolhedora já inclusos na locação." },
+  { icon: Workflow, title: "Fluxo integrado", text: "Laboratório Digital no mesmo endereço e condições comerciais exclusivas em grandes marcas." },
+];
 
 export function Specialist() {
-  const people = [
-    {
-      name: "Dr. Helano Martins",
-      credential: "Cirurgião-dentista · CRO 4735",
-      photo: helanoPhoto,
-      position: "object-center",
-      description: "Com 20 anos de profissão, é especialista em Ortodontia e Estética Avançada e possui pós-graduação em Harvard. Como Invisalign Doctor, combina lentes de contato dental, tecnologia e planejamento cuidadoso para criar sorrisos naturais e personalizados.",
-    },
-    {
-      name: "Dra. Helloyse Lira",
-      credential: "Cirurgiã-dentista · CRO 17893",
-      photo: helloysePhoto,
-      position: "object-[center_28%]",
-      description: "Expert em clareamento dental, conduz cada tratamento com atenção individual para realçar a beleza do sorriso com leveza, cuidado e naturalidade.",
-    },
-  ];
-
-  return <section id="specialist" data-nav-theme="light" className="border-y border-[#3f3730]/10 bg-[#EFEEEB] py-24 md:py-32"><div className="mx-auto max-w-7xl px-5 md:px-10"><div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr]"><FadeIn><span className="editorial-label">PESSOAS POR TRÁS DO CUIDADO</span><h2 className="section-title mt-5 max-w-lg">Experiência que começa antes da cadeira.</h2><p className="mt-6 max-w-md leading-relaxed text-[#3f3730]/70">Na Hadiant, cada plano nasce de escuta, estudo contínuo e uma visão integrada do sorriso. Sem excessos: apenas decisões cuidadosas e resultados que pertencem a você.</p></FadeIn><div className="grid gap-4 sm:grid-cols-2">{people.map(({ name, credential, photo, position, description }, i) => <FadeIn key={name} delay={i * .1}><div className="overflow-hidden border-t-2 border-[#B8874A] bg-[#EFDCB5]/45"><div className="aspect-[4/5] overflow-hidden"><img src={photo} alt={`Retrato de ${name}`} className={`h-full w-full object-cover ${position}`} /></div><div className="p-7 md:p-9"><span className="display-serif text-6xl italic text-[#B8874A]/60">0{i + 1}</span><h3 className="mt-8 text-2xl">{name}</h3><p className="mt-3 text-xs uppercase tracking-[.14em] text-[#9a6e3e]">{credential}</p><p className="mt-6 text-sm leading-relaxed text-[#3f3730]/70">{description}</p></div></div></FadeIn>)}</div></div></div></section>;
+  return <section id="specialist" data-nav-theme="light" className="bg-[#E8E4DF] py-24 md:py-32">
+    <div className="section-shell">
+      <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+        <FadeIn><span className="editorial-label">ESTRUTURA DE ALTO PADRÃO</span><h2 className="section-title mt-5 max-w-xl">Profissionalize sua rotina clínica <em className="italic text-[#B28A67]">sem assumir o custo fixo</em> de uma estrutura própria.</h2><p className="mt-6 max-w-lg text-sm leading-7 text-[#7A7069] md:text-base">Para dentistas que buscam deixar para trás consultórios improvisados ou estruturas limitadas. Um ambiente contemporâneo e acolhedor, condizente com a qualidade do seu atendimento.</p></FadeIn>
+        <div className="grid gap-3 sm:grid-cols-3 lg:pt-12">{pillars.map(({ icon: Icon, title, text }, index) => <FadeIn key={title} delay={index * .08}><article className="h-full border border-[#D0C7BE] bg-[#F7F5F2] p-6 md:p-7"><span className="mb-8 flex h-10 w-10 items-center justify-center border border-[#B28A67]/40 text-[#B28A67]"><Icon size={18} strokeWidth={1.5} /></span><h3 className="text-xl">{title}</h3><p className="mt-3 text-xs leading-6 text-[#7A7069]">{text}</p></article></FadeIn>)}</div>
+      </div>
+      <a href="#contact" className="mt-10 inline-flex items-center gap-2 text-[10px] uppercase tracking-[.16em] text-[#514B46] hover:text-[#B28A67]">Conheça o espaço <ArrowUpRight size={14} /></a>
+    </div>
+  </section>;
 }
