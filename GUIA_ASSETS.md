@@ -39,11 +39,11 @@ Editar `client/src/config/siteConfig.ts`:
 - Mensagens específicas para cada chamada de WhatsApp.
 - `streetAddress`: substituir pelo endereço exato.
 - `hours`: inserir horários confirmados.
-- `instagram`: inserir URL oficial.
+- `instagram`: configurado como `https://www.instagram.com/clinicaelo.colab/`.
 - `mapsUrl`: URL do Google Maps.
 - `mapsEmbedUrl`: URL de incorporação do mapa exato.
 
-Não há rua, horários ou Instagram inventados. A localização disponível é Brooklin Paulista · Zona Sul, São Paulo – SP.
+Não há rua ou horários inventados. A localização disponível é Brooklin Paulista · Zona Sul, São Paulo – SP.
 
 ## Formulário de visita
 

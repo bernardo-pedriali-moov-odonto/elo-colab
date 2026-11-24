@@ -7,7 +7,7 @@ export const siteConfig = {
   address: "Brooklin Paulista · Zona Sul, São Paulo – SP",
   streetAddress: "Endereço completo a confirmar",
   hours: "Horários a confirmar",
-  instagram: "",
+  instagram: "https://www.instagram.com/clinicaelo.colab/",
   mapsUrl: "",
   // Inserir o endereço de incorporação do Google Maps após confirmar rua e número.
   mapsEmbedUrl: "",
