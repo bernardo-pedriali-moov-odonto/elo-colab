@@ -25,7 +25,7 @@ export function Hero() {
         </div>
         <FadeIn delay={0.12} direction="left" className="relative">
           <div className="absolute -left-5 -top-5 hidden h-full w-full border border-[#D0C7BE] md:block" />
-          <AssetPlaceholder filename="hero-clinica.jpg" label="Ambiente ELO CoLab" alt="Fotografia da clínica ELO CoLab" className="relative aspect-[4/3] min-h-[310px] md:aspect-[.92/1] md:min-h-[520px]" />
+          <AssetPlaceholder priority filename="hero-clinica.jpg" label="Ambiente ELO CoLab" alt="Recepção do ELO CoLab com balcão em pedra clara e acabamentos em madeira" className="relative aspect-[4/3] min-h-[310px] md:aspect-[.92/1] md:min-h-[520px]" />
           <span className="absolute bottom-4 right-4 bg-[#F7F5F2]/90 px-4 py-2 text-[9px] uppercase tracking-[.18em] text-[#514B46]">ELO CoLab · Brooklin Paulista</span>
         </FadeIn>
       </div>

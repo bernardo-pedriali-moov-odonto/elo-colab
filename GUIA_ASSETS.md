@@ -27,9 +27,9 @@ Adicione as novas fotografias aprovadas em `client/public/images/`:
 | `galeria-01.jpg` | Detalhes arquitetônicos |
 | `galeria-02.jpg` | Ambiente |
 | `galeria-03.jpg` | Detalhes do espaço |
-| `galeria-04.jpg` | Imagem complementar |
+| `galeria-04.jpg` | Opcional, reservado para uma futura imagem complementar |
 
-Os caminhos públicos são `/images/<arquivo>`. Até o envio, o site mostra placeholders com os nomes esperados, sem reaproveitar fotos da clínica anterior. Somente fotografias carregadas abrem no lightbox.
+Os caminhos públicos são `/images/<arquivo>`. As oito fotografias enviadas já foram incorporadas e otimizadas. A galeria inclui também `hero-clinica.jpg` como “Entrada e recepção”, sem depender de `galeria-04.jpg`. Caso um arquivo fique indisponível, o site mostra um placeholder identificado. Somente fotografias carregadas abrem no lightbox.
 
 ## Contato e informações pendentes
 
