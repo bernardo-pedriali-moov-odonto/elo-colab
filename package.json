@@ -4,6 +4,11 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "build:hosting": "tsx script/build-hosting.ts",
+    "package:node": "npm run build && tsx script/package-node.ts",
+    "test:node-package": "tsx script/test-node-package.ts",
+    "test:hosting": "tsx script/test-hosting.ts",
+    "fonts:vendor": "tsx script/vendor-fonts.ts",
     "dev": "NODE_ENV=development tsx server/index.ts",
     "build": "tsx script/build.ts",
     "start": "NODE_ENV=production node dist/index.cjs",

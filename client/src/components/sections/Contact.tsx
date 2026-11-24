@@ -39,7 +39,7 @@ export function Contact() {
     setStatus("sending");
     setServerError("");
     try {
-      const response = await fetch("/api/leads", {
+      const response = await fetch(import.meta.env.VITE_LEADS_ENDPOINT || "/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: form.name.trim(), phone: form.phone, specialty: form.specialty.trim(), interest: form.interest }),

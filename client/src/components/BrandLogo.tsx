@@ -9,10 +9,7 @@ export function BrandLogo({ variant = "positive", className = "", showColab = tr
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <img
-        src={variant === "horizontal" ? "/brand/elo-logo-horizontal.png" : src}
-        onError={(event) => {
-          if (variant === "horizontal") event.currentTarget.src = "/brand/elo-logo-principal.png";
-        }}
+        src={src}
         alt="ELO Odontologia"
         className="h-11 w-auto max-w-[150px] object-contain md:h-[3.15rem]"
       />

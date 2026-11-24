@@ -1,0 +1,30 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "bmDmfULdeLKh0DzzSeiKu"
+uri = "file://generated-artifacts/elo-colab-hospedagem-php.zip"
+type = "unspecified"
+title = "Site para hospedagem compartilhada — PHP"
+description = "ZIP com site compilado, fotos, fontes locais, formulário PHP e guia. Requer PHP 8.1+ e pasta privada fora da raiz pública."
+logical_id = "e2e6f34d-e09f-4a07-acc1-dee78ffae3b2"
+content_hash = "sha256:539a54682a19070588e68af6e95795309ad628bb38f3f74cc234768deeb4994a"
+size = 1815832
+mtime_ms = 1795556126199
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:db9d34ed-8990-4eff-8716-db5e5217c64d/e2e6f34d-e09f-4a07-acc1-dee78ffae3b2/912236e1-1e68-4561-b5ed-45f6dd1456db"
+storage_version_token = "1795556181772857"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "-4kNumwcY2dR9-Tes6Iur"
+uri = "file://generated-artifacts/elo-colab-node-postgresql.zip"
+type = "unspecified"
+title = "Alternativa — Node.js e PostgreSQL"
+description = "ZIP com servidor de produção compilado, site, dependências fixadas e instruções para plano com Node.js e PostgreSQL."
+logical_id = "a7ec1f4b-54ed-4d84-89d1-a5ab045cacb8"
+content_hash = "sha256:86e33f5dbfbb4869f7c49785f5bd4039edbe1165c0c97edc243b1f73f99bbe01"
+size = 2215099
+mtime_ms = 1795556143435
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:db9d34ed-8990-4eff-8716-db5e5217c64d/a7ec1f4b-54ed-4d84-89d1-a5ab045cacb8/c7da5c4a-6a58-438e-a4a7-410feb06ca57"
+storage_version_token = "1795556182296764"
+content_type = "application/octet-stream"
