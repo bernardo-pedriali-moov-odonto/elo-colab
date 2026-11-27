@@ -8,7 +8,7 @@ type BrandLogoProps = {
 export function BrandLogo({ variant = "horizontal", className = "" }: BrandLogoProps) {
   const vertical = variant === "vertical";
   return (
-    <span className={`inline-flex items-center ${!vertical && variant !== "negative" ? "rounded-sm bg-[#514B46] px-3 py-2" : ""} ${className}`}>
+    <span className={`inline-flex items-center ${className}`}>
       <img
         src={vertical ? siteConfig.brandAssets.vertical : siteConfig.brandAssets.horizontal}
         alt="ELO CoLab"

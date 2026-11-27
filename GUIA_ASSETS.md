@@ -13,7 +13,7 @@ Os novos arquivos oficiais enviados são utilizados intactos, sem redesenho em S
 - `client/public/brand/favicon-elo-colab.png` — ícone de 64 × 64 derivado somente por recorte e redução do símbolo do arquivo oficial vertical.
 - `client/public/brand/whatsapp.png` — ícone transparente do botão flutuante, sem alterações nas cores do botão.
 
-No topo, uma base grafite localizada atrás da logo garante contraste com a palavra COLAB em taupe, sem mudar a cor do arquivo. No rodapé, a logo usa diretamente o fundo grafite existente. A logo antiga e o texto CoLab separado não são mais renderizados.
+No topo, uma faixa grafite ocupa toda a largura do cabeçalho e do menu mobile, integrando a logo sem um bloco de fundo isolado. Links e controles usam cores claras para manter o contraste. No rodapé, a logo usa diretamente o fundo grafite existente. A logo antiga e o texto CoLab separado não são mais renderizados.
 
 ## Fotos reais da clínica
 

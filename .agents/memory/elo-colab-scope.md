@@ -26,3 +26,9 @@ A identidade CoLab enviada posteriormente substitui a assinatura antiga “ELO O
 **Why:** O usuário enviou novas logos oficiais horizontal e vertical com a palavra COLAB integrada e pediu a remoção das logos anteriores e de placeholders tipográficos.
 
 **How to apply:** Usar os arquivos oficiais CoLab intactos, sem recompor a palavra CoLab em texto, sem filtros de cor e sem redesenhar o símbolo.
+
+O fundo escuro da logo no topo deve ser uma faixa integrada ao cabeçalho, não um bloco isolado atrás da marca.
+
+**Why:** O usuário pediu para expandir esse fundo em uma faixa natural no site.
+
+**How to apply:** Preservar a integração da marca à faixa do cabeçalho em futuras revisões.
