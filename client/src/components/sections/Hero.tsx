@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight, Clock3, PackageCheck, ScanLine, Tag } from "lu
 import { FadeIn } from "@/components/FadeIn";
 import { AssetPlaceholder } from "@/components/sections/AssetPlaceholder";
 import { siteConfig, whatsappUrl } from "@/config/siteConfig";
+import { spaceMedia } from "@/config/media";
 
 const proof = [
   { icon: Clock3, label: "Locação por hora ou período" },
@@ -15,7 +16,7 @@ export function Hero() {
     <section id="hero" data-nav-theme="light" className="relative overflow-hidden bg-[#F7F5F2]">
       <div className="relative pt-28 md:pt-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#514B46] md:hidden">
-        <img src="/images/hero-clinica.jpg" alt="" loading="eager" decoding="async" className="h-full w-full object-cover object-center opacity-60" />
+        <img src={`/images/${spaceMedia.lounge.file}`} alt="" loading="eager" decoding="async" className="h-full w-full object-cover object-center opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#514B46]/55 via-[#514B46]/75 to-[#514B46]/90" />
       </div>
       <div className="section-shell relative grid min-h-[calc(100svh-7rem)] grid-cols-1 items-center gap-12 pb-10 md:min-h-[650px] md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] md:gap-16 md:pb-20">
@@ -30,7 +31,7 @@ export function Hero() {
         </div>
         <FadeIn delay={0.12} direction="left" className="relative hidden md:block">
           <div className="absolute -left-5 -top-5 hidden h-full w-full border border-[#D0C7BE] md:block" />
-          <AssetPlaceholder priority filename="hero-clinica.jpg" label="Ambiente ELO CoLab" alt="Recepção do ELO CoLab com balcão em pedra clara e acabamentos em madeira" className="relative aspect-[4/3] min-h-[310px] md:aspect-[.92/1] md:min-h-[520px]" />
+          <AssetPlaceholder priority filename={spaceMedia.lounge.file} label={spaceMedia.lounge.label} alt="Lounge do ELO CoLab com poltronas claras, mesas em madeira e iluminação natural" className="relative aspect-[4/3] min-h-[310px] md:aspect-[.92/1] md:min-h-[520px]" />
           <span className="absolute bottom-4 right-4 bg-[#F7F5F2]/90 px-4 py-2 text-[9px] uppercase tracking-[.18em] text-[#514B46]">ELO CoLab · Brooklin Paulista</span>
         </FadeIn>
       </div>

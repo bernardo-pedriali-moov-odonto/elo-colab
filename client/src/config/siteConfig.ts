@@ -2,6 +2,11 @@ import { leadInterests } from "@shared/leads";
 
 export const siteConfig = {
   brand: "ELO CoLab",
+  brandAssets: {
+    horizontal: "/brand/logo-elo-colab-horizontal.png",
+    vertical: "/brand/logo-elo-colab-vertical.jpg",
+    favicon: "/brand/favicon-elo-colab.png",
+  },
   whatsappNumber: "5511974645055",
   whatsappDisplay: "(11) 97464-5055",
   address: "Brooklin Paulista · Zona Sul, São Paulo – SP",

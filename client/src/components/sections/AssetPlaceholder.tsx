@@ -4,12 +4,13 @@ type AssetPlaceholderProps = {
   filename: string;
   label: string;
   className?: string;
+  imageClassName?: string;
   alt?: string;
   priority?: boolean;
   onClick?: () => void;
 };
 
-export function AssetPlaceholder({ filename, label, className = "", alt, onClick, priority = false }: AssetPlaceholderProps) {
+export function AssetPlaceholder({ filename, label, className = "", imageClassName = "object-center", alt, onClick, priority = false }: AssetPlaceholderProps) {
   const [missing, setMissing] = useState(false);
   const src = `/images/${filename}`;
   return (
@@ -21,7 +22,7 @@ export function AssetPlaceholder({ filename, label, className = "", alt, onClick
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           onError={() => setMissing(true)}
-          className={`absolute inset-0 h-full w-full object-cover ${onClick ? "cursor-zoom-in" : ""}`}
+          className={`absolute inset-0 h-full w-full object-cover ${imageClassName} ${onClick ? "cursor-zoom-in" : ""}`}
           onClick={onClick}
         />
       )}

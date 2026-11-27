@@ -6,30 +6,29 @@ Por confirmação do usuário, a página mantém as fontes atuais (DM Sans, Corm
 
 ## Logotipos oficiais
 
-Os arquivos foram extraídos do PDF fornecido, sem redesenhar o símbolo nem alterar suas proporções:
+Os novos arquivos oficiais enviados são utilizados intactos, sem redesenho em SVG, filtros de cor, distorção ou recomposição tipográfica:
 
-- `client/public/brand/elo-logo-principal.png` — assinatura positiva.
-- `client/public/brand/elo-logo-negativo.png` — assinatura branca para fundos grafite.
-- `client/public/brand/elo-logo-horizontal.png` — opcional; na ausência, usa-se a assinatura principal.
-- `client/public/brand/elo-sublogo-interno.png` — opcional, exclusivamente como marca-d'água com opacidade de 5% a 10%.
+- `client/public/brand/logo-elo-colab-horizontal.png` — PNG transparente utilizado no topo e no rodapé.
+- `client/public/brand/logo-elo-colab-vertical.jpg` — versão vertical configurada em `siteConfig.brandAssets.vertical`. O componente aceita `variant="vertical"` e aplica `mix-blend-multiply` para superfícies claras.
+- `client/public/brand/favicon-elo-colab.png` — ícone de 64 × 64 derivado somente por recorte e redução do símbolo do arquivo oficial vertical.
+- `client/public/brand/whatsapp.png` — ícone transparente do botão flutuante, sem alterações nas cores do botão.
+
+No topo, uma base grafite localizada atrás da logo garante contraste com a palavra COLAB em taupe, sem mudar a cor do arquivo. No rodapé, a logo usa diretamente o fundo grafite existente. A logo antiga e o texto CoLab separado não são mais renderizados.
 
 ## Fotos reais da clínica
 
-Adicione as novas fotografias aprovadas em `client/public/images/`:
+As fotografias atuais ficam em `client/public/images/`, com referências e enquadramentos centralizados em `client/src/config/media.ts`:
 
 | Arquivo | Uso |
 | --- | --- |
-| `hero-clinica.jpg` | Destaque inicial |
-| `sala-ambar.jpg` | Consultório Âmbar e galeria |
-| `sala-bronze.jpg` | Consultório Bronze e galeria |
-| `recepcao.jpg` | Recepção na galeria |
-| `lab-digital.jpg` | Laboratório digital na galeria |
-| `galeria-01.jpg` | Detalhes arquitetônicos |
-| `galeria-02.jpg` | Ambiente |
-| `galeria-03.jpg` | Detalhes do espaço |
-| `galeria-04.jpg` | Opcional, reservado para uma futura imagem complementar |
+| `recepcao-lounge.jpg` | Hero desktop, fundo mobile e galeria; `object-cover object-center` |
+| `consultorio-ambar.jpg` | Card do Âmbar e galeria; `object-cover object-center` |
+| `consultorio-bronze.jpg` | Card do Bronze e galeria; `object-cover object-right scale-[1.06]`, origem à direita e container com `overflow-hidden` |
+| `lab-digital.jpg` | Mesma fotografia existente, com zoom de 20%, foco em `50% 55%` e hover até 25% |
 
-Os caminhos públicos são `/images/<arquivo>`. As oito fotografias enviadas já foram incorporadas e otimizadas. A galeria inclui também `hero-clinica.jpg` como “Entrada e recepção”, sem depender de `galeria-04.jpg`. Caso um arquivo fique indisponível, o site mostra um placeholder identificado. Somente fotografias carregadas abrem no lightbox.
+Os caminhos públicos são `/images/<arquivo>`: a pasta `public` não faz parte da URL. As novas fotos foram otimizadas sem filtros de cor. As fotografias anteriores não são mais referenciadas pela interface. A galeria exibe as quatro imagens atuais e o lightbox usa as mesmas fontes, com recorte de 6% no Bronze e foco de 20% nos equipamentos do laboratório. Caso um arquivo fique indisponível, o site mostra um placeholder identificado. Somente fotografias carregadas abrem no lightbox.
+
+O hero mobile mantém a foto como fundo com opacidade de 60% e a camada de contraste existente. Fontes, sequência de seções, contatos e textos comerciais permanecem preservados.
 
 ## Contato e informações pendentes
 

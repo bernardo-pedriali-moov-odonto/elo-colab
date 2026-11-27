@@ -1,20 +1,21 @@
+import { siteConfig } from "@/config/siteConfig";
+
 type BrandLogoProps = {
-  variant?: "positive" | "negative" | "horizontal";
+  variant?: "positive" | "negative" | "horizontal" | "vertical";
   className?: string;
-  showColab?: boolean;
 };
 
-export function BrandLogo({ variant = "positive", className = "", showColab = true }: BrandLogoProps) {
-  const src = variant === "negative" ? "/brand/elo-logo-negativo.png" : "/brand/elo-logo-principal.png";
+export function BrandLogo({ variant = "horizontal", className = "" }: BrandLogoProps) {
+  const vertical = variant === "vertical";
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
+    <span className={`inline-flex items-center ${!vertical && variant !== "negative" ? "rounded-sm bg-[#514B46] px-3 py-2" : ""} ${className}`}>
       <img
-        src={src}
-        alt="ELO Odontologia"
-        className="h-11 w-auto max-w-[150px] object-contain md:h-[3.15rem]"
+        src={vertical ? siteConfig.brandAssets.vertical : siteConfig.brandAssets.horizontal}
+        alt="ELO CoLab"
+        className={vertical
+          ? "h-auto w-36 object-contain mix-blend-multiply"
+          : "h-9 w-auto object-contain md:h-11"}
       />
-      {showColab && <span aria-hidden="true" className="h-8 w-px bg-[#D0C7BE]" />}
-      {showColab && <span className={`text-[13px] font-light tracking-[0.18em] ${variant === "negative" ? "text-[#F7F5F2]" : "text-[#514B46]"}`}>CoLab</span>}
     </span>
   );
 }

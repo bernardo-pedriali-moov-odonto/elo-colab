@@ -20,3 +20,9 @@ No botão flutuante à direita, usar o ícone reconhecível do WhatsApp como ima
 **Why:** O usuário repetiu que o símbolo genérico de mensagem não atendia ao pedido de um ícone do WhatsApp “como se fosse um png”.
 
 **How to apply:** Não substituir a marca do WhatsApp por um balão de conversa genérico em ajustes desse botão.
+
+A identidade CoLab enviada posteriormente substitui a assinatura antiga “ELO Odontologia | CoLab” no site.
+
+**Why:** O usuário enviou novas logos oficiais horizontal e vertical com a palavra COLAB integrada e pediu a remoção das logos anteriores e de placeholders tipográficos.
+
+**How to apply:** Usar os arquivos oficiais CoLab intactos, sem recompor a palavra CoLab em texto, sem filtros de cor e sem redesenhar o símbolo.
