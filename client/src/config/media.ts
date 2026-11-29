@@ -2,6 +2,7 @@ export const spaceMedia = {
   lounge: {
     file: "recepcao-lounge.jpg",
     label: "Recepção / Lounge",
+    caption: "Conforto e acolhimento para receber seus pacientes.",
     imageClassName: "object-center",
     hoverClassName: "group-hover:scale-[1.025]",
     lightboxClassName: "object-center",
@@ -9,6 +10,7 @@ export const spaceMedia = {
   amber: {
     file: "consultorio-ambar.jpg",
     label: "Consultório Âmbar",
+    caption: "Ambiente amplo com mesa para acolhimento e planejamento.",
     imageClassName: "object-center",
     hoverClassName: "group-hover:scale-[1.025]",
     lightboxClassName: "object-center",
@@ -16,6 +18,7 @@ export const spaceMedia = {
   bronze: {
     file: "consultorio-bronze.jpg",
     label: "Consultório Bronze",
+    caption: "Layout compacto, com acesso à sala de reunião no térreo.",
     imageClassName: "object-right origin-right scale-[1.06]",
     hoverClassName: "group-hover:scale-[1.08]",
     lightboxClassName: "object-right origin-right scale-[1.06]",
@@ -23,8 +26,49 @@ export const spaceMedia = {
   lab: {
     file: "lab-digital.jpg",
     label: "Laboratório Digital",
+    caption: "Tecnologia integrada ao fluxo de atendimento do dentista parceiro.",
     imageClassName: "object-[50%_55%] origin-[50%_55%] scale-[1.20]",
     hoverClassName: "group-hover:scale-[1.25]",
     lightboxClassName: "object-[50%_55%] origin-[50%_55%] scale-[1.20]",
+  },
+  lockers: {
+    file: "atmosfera-lockers.jpg",
+    label: "Lockers privativos",
+    caption: "Lockers individuais para organizar materiais e pertences durante sua locação.",
+    imageClassName: "object-[68%_50%]",
+    hoverClassName: "group-hover:scale-[1.025]",
+    lightboxClassName: "object-center",
+  },
+  parking: {
+    file: "fachada-estacionamento.jpg",
+    label: "Estacionamento para clientes ELO",
+    caption: "Vagas na fachada para uma chegada prática e conveniente dos seus pacientes.",
+    imageClassName: "object-bottom",
+    hoverClassName: "group-hover:scale-[1.025]",
+    lightboxClassName: "object-center",
+  },
+  sterilization: {
+    file: "esterilizacao.jpg",
+    label: "Área de Esterilização",
+    caption: "Suporte completo para esterilização de materiais durante o período de locação.",
+    imageClassName: "object-center",
+    hoverClassName: "group-hover:scale-[1.025]",
+    lightboxClassName: "object-center",
+  },
+  sterilizationSupport: {
+    file: "esterilizacao-apoio.jpg",
+    label: "Área de apoio à esterilização",
+    caption: "Acesso à área de esterilização de materiais durante sua locação.",
+    imageClassName: "object-center",
+    hoverClassName: "group-hover:scale-[1.025]",
+    lightboxClassName: "object-center",
+  },
+  meeting: {
+    file: "sala-reuniao.jpg",
+    label: "Sala de Reunião · Piso Térreo",
+    caption: "Ambiente privativo para conversar com pacientes, realizar anamneses e apresentar planejamentos.",
+    imageClassName: "object-center",
+    hoverClassName: "group-hover:scale-[1.025]",
+    lightboxClassName: "object-center",
   },
 } as const;

@@ -9,11 +9,17 @@ Preservar as fontes atuais e manter e adaptar a estrutura atual de seções ao c
 
 **How to apply:** Na adaptação para ELO CoLab, manter a identidade sofisticada existente, usando o conteúdo e a paleta ELO sem substituir a tipografia. Não reaproveitar as fotos da clínica anterior; enquanto as novas não forem enviadas, usar placeholders identificados. Informações faltantes também devem ser placeholders.
 
-O Consultório Bronze tem mesa.
+O Consultório Bronze possui layout compacto sem mesa de atendimento; todo parceiro que loca a sala tem acesso à sala de reunião no piso térreo.
 
-**Why:** O usuário corrigiu explicitamente a informação do prompt original, que dizia “sem mesa”.
+**Why:** O novo anexo de atualização do usuário substituiu a orientação anterior de que o Bronze tinha mesa.
 
-**How to apply:** Em futuras revisões de conteúdo, não reintroduzir a informação “sem mesa” do prompt anexado.
+**How to apply:** Informar sem mesa e explicar o acesso à sala térrea para conversas privativas, anamneses e apresentação de planos aos pacientes.
+
+Os lockers privativos são um diferencial incluído para parceiros durante a locação, não um periférico opcional.
+
+**Why:** O novo anexo posicionou os lockers em “Incluso na Locação”, substituindo a apresentação anterior como locação separada.
+
+**How to apply:** Separar os lockers dos equipamentos opcionais e manter os benefícios limitados ao período reservado.
 
 No botão flutuante à direita, usar o ícone reconhecível do WhatsApp como imagem com transparência e manter as cores existentes.
 

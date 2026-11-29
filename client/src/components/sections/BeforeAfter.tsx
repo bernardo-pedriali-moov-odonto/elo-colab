@@ -6,7 +6,7 @@ import { spaceMedia } from "@/config/media";
 
 const rooms = [
   { name: "Consultório Âmbar", badge: "MAIOR · COM MESA", media: spaceMedia.amber, description: "Ambiente mais amplo, equipado com mesa dedicada para acolhimento, anamnese e apresentação de planos de tratamento. Ideal para consultas mais longas, reabilitações e atendimentos que pedem espaço adicional.", message: siteConfig.whatsappMessages.amber, number: "01" },
-  { name: "Consultório Bronze", badge: "COMPACTO · COM MESA", media: spaceMedia.bronze, description: "Consultório enxuto e altamente funcional, equipado com mesa, projetado para máxima ergonomia, fluidez e objetividade em procedimentos clínicos do dia a dia.", message: siteConfig.whatsappMessages.bronze, number: "02" },
+  { name: "Consultório Bronze", badge: "COMPACTO · SEM MESA", media: spaceMedia.bronze, description: "Layout compacto, sem mesa de atendimento, pensado para a fluidez dos procedimentos clínicos. Todo parceiro que loca o Bronze tem acesso à sala de reunião no piso térreo para conversar com privacidade, realizar anamneses e apresentar planos de tratamento aos seus pacientes.", message: siteConfig.whatsappMessages.bronze, number: "02" },
 ];
 export function BeforeAfter() {
   return <section id="results" data-nav-theme="light" className="bg-[#F7F5F2] py-24 md:py-32">
