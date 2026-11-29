@@ -1,3 +1,4 @@
 - [Apresentação de tratamentos](treatment-scroll-rail.md) — grade de cards com ícones e textos visíveis; na adaptação ELO CoLab, seguir o escopo atualizado.
 - [Adaptação ELO CoLab](elo-colab-scope.md) — preservar fontes e sequência de seções atuais; adaptar conteúdo e usar placeholders para fotos e dados pendentes.
 - [Exportação de hospedagem](hosting-export.md) — destino ainda indefinido; separar pacote PHP privado da alternativa Node/PostgreSQL, sem exportar dados ou segredos.
+- [Verificação de hover e toque](hover-verification.md) — no Chromium headless, confirmar o tipo de ponteiro; viewport desktop não garante suporte a hover.

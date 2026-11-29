@@ -14,19 +14,19 @@ const proof = [
 export function Hero() {
   return (
     <section id="hero" data-nav-theme="light" className="relative overflow-hidden bg-[#F7F5F2]">
-      <div className="relative pt-28 md:pt-32">
+      <div className="relative pt-[calc(var(--elo-header-height)+1.25rem)]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#514B46] md:hidden">
         <img src={`/images/${spaceMedia.lounge.file}`} alt="" loading="eager" decoding="async" className="h-full w-full object-cover object-center opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#514B46]/55 via-[#514B46]/75 to-[#514B46]/90" />
       </div>
-      <div className="section-shell relative grid min-h-[calc(100svh-7rem)] grid-cols-1 items-center gap-12 pb-10 md:min-h-[650px] md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] md:gap-16 md:pb-20">
-        <div className="relative z-10 min-w-0 py-8 md:py-14">
+      <div className="section-shell relative grid min-h-[calc(100svh-var(--elo-header-height)-1.25rem)] grid-cols-1 items-start gap-12 pb-8 md:min-h-[650px] md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] md:gap-16 md:pb-14">
+        <div className="relative z-10 min-w-0 py-4 md:py-6">
           <FadeIn><p className="editorial-label mb-6 !text-[#E8E4DF] md:!text-[#B28A67]">BROOKLIN PAULISTA · SÃO PAULO</p></FadeIn>
           <FadeIn delay={0.08}><h1 className="max-w-[650px] text-[clamp(3rem,5.4vw,5.8rem)] font-light leading-[.98] tracking-[-.055em] text-[#F7F5F2] md:text-[#514B46]">Um consultório<br />à altura do seu<br /><span className="display-serif italic text-[#D0C7BE] md:text-[#B28A67]">atendimento.</span></h1></FadeIn>
           <FadeIn delay={0.16}><p className="mt-7 max-w-xl text-base leading-7 text-[#F7F5F2]/90 md:text-lg md:text-[#7A7069]">Consultórios odontológicos de alto padrão no Brooklin Paulista, para dentistas de todas as especialidades. Locação por hora ou por período, com laboratório digital integrado no mesmo endereço.</p></FadeIn>
-          <FadeIn delay={0.23} className="mt-8 flex min-w-0 flex-col gap-3 sm:grid sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-            <a href={whatsappUrl(siteConfig.whatsappMessages.hero)} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-[#B28A67] px-6 py-4 text-[10px] font-medium uppercase tracking-[.14em] text-[#F7F5F2] transition-colors hover:bg-[#9C7756] focus-ring">Consultar disponibilidade pelo WhatsApp <ArrowUpRight size={15} /></a>
-            <a href="#contact" className="inline-flex min-h-12 items-center justify-center border border-[#F7F5F2]/70 px-6 py-4 text-[10px] font-medium uppercase tracking-[.14em] text-[#F7F5F2] transition-colors hover:bg-[#514B46] hover:text-[#F7F5F2] focus-ring md:border-[#514B46] md:text-[#514B46]">Agendar uma visita <ArrowDown size={14} /></a>
+          <FadeIn delay={0.23} className="mt-8 flex min-w-0 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+            <a href={whatsappUrl(siteConfig.whatsappMessages.hero)} target="_blank" rel="noreferrer" className="elo-cta inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-[#B28A67] px-6 py-4 text-[10px] font-medium uppercase tracking-[.14em] text-[#F7F5F2] transition-colors hover:bg-[#9C7756] focus-ring">Consultar disponibilidade pelo WhatsApp <ArrowUpRight size={15} /></a>
+            <a href="#contact" className="elo-cta inline-flex min-h-12 items-center justify-center border border-[#F7F5F2]/70 px-6 py-4 text-[10px] font-medium uppercase tracking-[.14em] text-[#F7F5F2] transition-colors hover:bg-[#514B46] hover:text-[#F7F5F2] focus-ring md:border-[#514B46] md:text-[#514B46]">Agendar uma visita <ArrowDown size={14} /></a>
           </FadeIn>
         </div>
         <FadeIn delay={0.12} direction="left" className="relative hidden md:block">
