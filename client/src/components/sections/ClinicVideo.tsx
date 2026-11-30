@@ -138,12 +138,13 @@ export function ClinicVideo() {
             </p>
           </FadeIn>
 
-          <div className="grid gap-4 md:grid-cols-[1.12fr_.88fr]">
+          <div className="grid gap-4 md:grid-cols-[1.25fr_.75fr]">
             <FadeIn>
               <div className="border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[0]}
                   naturalRatio
+                  hideCaption
                   loaded={loaded.has(atmosphere[0].key)}
                   unavailable={unavailable.has(atmosphere[0].key)}
                   onLoad={() => markLoaded(atmosphere[0].key)}
@@ -167,7 +168,8 @@ export function ClinicVideo() {
               <div className="border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[1]}
-                  naturalRatio
+                  crop
+                  hideCaption
                   loaded={loaded.has(atmosphere[1].key)}
                   unavailable={unavailable.has(atmosphere[1].key)}
                   onLoad={() => markLoaded(atmosphere[1].key)}

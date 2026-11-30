@@ -9,11 +9,11 @@ Preservar as fontes atuais e manter e adaptar a estrutura atual de seções ao c
 
 **How to apply:** Na adaptação para ELO CoLab, manter a identidade sofisticada existente, usando o conteúdo e a paleta ELO sem substituir a tipografia. Não reaproveitar as fotos da clínica anterior; enquanto as novas não forem enviadas, usar placeholders identificados. Informações faltantes também devem ser placeholders.
 
-Em “Ambiente Real”, manter as imagens inteiras na proporção original, sem cortar ou distorcer, mesmo que seja preciso reduzir seu tamanho.
+Em “Ambiente Real”, manter a foto dos lockers inteira, sem distorção. Na foto do estacionamento, cortar apenas o topo excedente, preservando a fachada da clínica e as vagas. Manter somente o segundo bloco de descrição abaixo de cada foto.
 
-**Why:** O usuário enfatizou “SEM CORTAR OU DISTORCER AS IMAGENS” nessa parte da página.
+**Why:** O usuário atualizou o pedido anterior de fotos inteiras: autorizou o corte superior do estacionamento e pediu a remoção das primeiras descrições duplicadas.
 
-**How to apply:** Não reintroduzir recortes por preenchimento, alturas forçadas ou zoom no hover que esconda partes dessas fotos.
+**How to apply:** Não recortar os lockers nem distorcer as imagens. No estacionamento, priorizar clínica e estacionamento, não céu e árvores. Não reintroduzir as legendas duplicadas antes dos textos com ícones.
 
 A seção “Agende uma visita” com formulário foi retirada a pedido do usuário; preservar os demais contatos e o acesso ao WhatsApp.
 

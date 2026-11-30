@@ -8,6 +8,8 @@ export type GalleryPhoto = (typeof spaceMedia)[keyof typeof spaceMedia] & {
 type GalleryPhotoFrameProps = {
   photo: GalleryPhoto;
   naturalRatio?: boolean;
+  hideCaption?: boolean;
+  crop?: boolean;
   loaded: boolean;
   unavailable: boolean;
   onLoad: () => void;
@@ -16,10 +18,10 @@ type GalleryPhotoFrameProps = {
 };
 
 export function GalleryPhotoFrame({
-  photo, naturalRatio = false, loaded, unavailable, onLoad, onError, onOpen,
+  photo, naturalRatio = false, hideCaption = false, crop = false, loaded, unavailable, onLoad, onError, onOpen,
 }: GalleryPhotoFrameProps) {
   return (
-    <figure className={`relative border border-[#D0C7BE] ${naturalRatio ? "bg-[#F7F5F2]" : "h-full min-h-0 overflow-hidden"}`}>
+    <figure className={`relative border border-[#D0C7BE] ${naturalRatio ? "bg-[#F7F5F2]" : crop ? "aspect-[9/8] overflow-hidden bg-[#F7F5F2]" : "h-full min-h-0 overflow-hidden"}`}>
       {!unavailable && !loaded && (
         <img
           src={`/images/${photo.file}`}
@@ -47,16 +49,18 @@ export function GalleryPhotoFrame({
             onError={onError}
             className={naturalRatio
               ? "block h-auto w-full object-contain"
+              : crop
+                ? "block h-full w-full object-cover object-bottom"
               : `h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none ${photo.imageClassName} ${photo.hoverClassName}`}
           />
-          <figcaption className={naturalRatio
+          {!hideCaption && <figcaption className={naturalRatio
             ? "border-t border-[#D0C7BE] px-4 py-4 text-[#514B46] md:px-6"
             : "absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#514B46]/80 to-transparent px-4 pb-4 pt-12 text-[#F7F5F2]"}>
             <span className="block text-[9px] uppercase tracking-[.18em]">{photo.label}</span>
             <span className={`mt-1 block max-w-md text-[10px] leading-4 ${naturalRatio ? "text-[#7A7069]" : "text-[#F7F5F2]/85"}`}>
               {photo.caption}
             </span>
-          </figcaption>
+          </figcaption>}
         </button>
       ) : (
         <div className={`image-placeholder flex flex-col items-center justify-center p-5 text-center ${naturalRatio ? "relative min-h-[240px]" : "absolute inset-0"}`}>
@@ -67,7 +71,7 @@ export function GalleryPhotoFrame({
               ? "Fotografia da sala de reunião — aguardando envio"
               : unavailable ? "Fotografia do espaço em preparação" : "Carregando fotografia"}
           </span>
-          <p className="mt-3 max-w-sm text-[11px] leading-5 text-[#7A7069]">{photo.caption}</p>
+          {!hideCaption && <p className="mt-3 max-w-sm text-[11px] leading-5 text-[#7A7069]">{photo.caption}</p>}
         </div>
       )}
     </figure>
