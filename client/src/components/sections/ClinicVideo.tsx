@@ -138,8 +138,10 @@ export function ClinicVideo() {
             </p>
           </FadeIn>
 
-          <div className="grid gap-4 md:grid-cols-[1.25fr_.75fr]">
-            <FadeIn>
+          {/* Match image heights using their ratios (1800/1033 and 9/8).
+              The 4px basis accounts for each card's two nested borders. */}
+          <div className="flex flex-col gap-4 md:flex-row">
+            <FadeIn className="min-w-0 md:flex-[1600_1_4px]">
               <div className="border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[0]}
@@ -164,7 +166,7 @@ export function ClinicVideo() {
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.08}>
+            <FadeIn delay={0.08} className="min-w-0 md:flex-[1033_1_4px]">
               <div className="border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[1]}

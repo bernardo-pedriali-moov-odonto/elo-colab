@@ -21,7 +21,7 @@ export function GalleryPhotoFrame({
   photo, naturalRatio = false, hideCaption = false, crop = false, loaded, unavailable, onLoad, onError, onOpen,
 }: GalleryPhotoFrameProps) {
   return (
-    <figure className={`relative border border-[#D0C7BE] ${naturalRatio ? "bg-[#F7F5F2]" : crop ? "aspect-[9/8] overflow-hidden bg-[#F7F5F2]" : "h-full min-h-0 overflow-hidden"}`}>
+    <figure className={`relative border border-[#D0C7BE] ${naturalRatio ? "bg-[#F7F5F2]" : crop ? "box-content aspect-[9/8] overflow-hidden bg-[#F7F5F2]" : "h-full min-h-0 overflow-hidden"}`}>
       {!unavailable && !loaded && (
         <img
           src={`/images/${photo.file}`}
