@@ -26,7 +26,7 @@ export function Hero() {
           <FadeIn delay={0.16}><p className="mt-7 max-w-xl text-base leading-7 text-[#F7F5F2]/90 md:text-lg md:text-[#7A7069]">Consultórios odontológicos de alto padrão no Brooklin Paulista, para dentistas de todas as especialidades. Locação por hora ou por período, com laboratório digital integrado no mesmo endereço.</p></FadeIn>
           <FadeIn delay={0.23} className="mt-8 flex min-w-0 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <a href={whatsappUrl(siteConfig.whatsappMessages.hero)} target="_blank" rel="noreferrer" className="elo-cta inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-[#B28A67] px-6 py-4 text-[10px] font-medium uppercase tracking-[.14em] text-[#F7F5F2] transition-colors hover:bg-[#9C7756] focus-ring">Consultar disponibilidade pelo WhatsApp <ArrowUpRight size={15} /></a>
-            <a href="#contact" className="elo-cta inline-flex min-h-12 items-center justify-center border border-[#F7F5F2]/70 px-6 py-4 text-[10px] font-medium uppercase tracking-[.14em] text-[#F7F5F2] transition-colors hover:bg-[#514B46] hover:text-[#F7F5F2] focus-ring md:border-[#514B46] md:text-[#514B46]">Agendar uma visita <ArrowDown size={14} /></a>
+            <a href="#contact" className="elo-cta inline-flex min-h-12 items-center justify-center rounded-sm border border-[#F7F5F2]/70 px-6 py-4 text-[10px] font-medium uppercase tracking-[.14em] text-[#F7F5F2] transition-colors hover:bg-[#514B46] hover:text-[#F7F5F2] focus-ring md:border-[#514B46] md:text-[#514B46]">Agendar uma visita <ArrowDown size={14} /></a>
           </FadeIn>
         </div>
         <FadeIn delay={0.12} direction="left" className="relative hidden md:block">
