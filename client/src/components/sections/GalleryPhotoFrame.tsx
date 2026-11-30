@@ -7,6 +7,7 @@ export type GalleryPhoto = (typeof spaceMedia)[keyof typeof spaceMedia] & {
 
 type GalleryPhotoFrameProps = {
   photo: GalleryPhoto;
+  naturalRatio?: boolean;
   loaded: boolean;
   unavailable: boolean;
   onLoad: () => void;
@@ -15,10 +16,10 @@ type GalleryPhotoFrameProps = {
 };
 
 export function GalleryPhotoFrame({
-  photo, loaded, unavailable, onLoad, onError, onOpen,
+  photo, naturalRatio = false, loaded, unavailable, onLoad, onError, onOpen,
 }: GalleryPhotoFrameProps) {
   return (
-    <figure className="relative h-full min-h-0 overflow-hidden border border-[#D0C7BE]">
+    <figure className={`relative border border-[#D0C7BE] ${naturalRatio ? "bg-[#F7F5F2]" : "h-full min-h-0 overflow-hidden"}`}>
       {!unavailable && !loaded && (
         <img
           src={`/images/${photo.file}`}
@@ -28,13 +29,13 @@ export function GalleryPhotoFrame({
           decoding="async"
           onLoad={onLoad}
           onError={onError}
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
+          className={`pointer-events-none absolute inset-0 opacity-0 ${naturalRatio ? "h-px w-px" : "h-full w-full"}`}
         />
       )}
       {loaded && !unavailable ? (
         <button
           type="button"
-          className="group absolute inset-0 block h-full w-full cursor-zoom-in overflow-hidden text-left focus-ring"
+          className={`group cursor-zoom-in text-left focus-ring ${naturalRatio ? "relative block w-full" : "absolute inset-0 block h-full w-full overflow-hidden"}`}
           aria-label={`Ampliar imagem: ${photo.label}`}
           onClick={(event) => onOpen(event.currentTarget)}
         >
@@ -44,17 +45,21 @@ export function GalleryPhotoFrame({
             loading="lazy"
             decoding="async"
             onError={onError}
-            className={`h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none ${photo.imageClassName} ${photo.hoverClassName}`}
+            className={naturalRatio
+              ? "block h-auto w-full object-contain"
+              : `h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none ${photo.imageClassName} ${photo.hoverClassName}`}
           />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#514B46]/80 to-transparent px-4 pb-4 pt-12 text-[#F7F5F2]">
+          <figcaption className={naturalRatio
+            ? "border-t border-[#D0C7BE] px-4 py-4 text-[#514B46] md:px-6"
+            : "absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#514B46]/80 to-transparent px-4 pb-4 pt-12 text-[#F7F5F2]"}>
             <span className="block text-[9px] uppercase tracking-[.18em]">{photo.label}</span>
-            <span className="mt-1 block max-w-md text-[10px] leading-4 text-[#F7F5F2]/85">
+            <span className={`mt-1 block max-w-md text-[10px] leading-4 ${naturalRatio ? "text-[#7A7069]" : "text-[#F7F5F2]/85"}`}>
               {photo.caption}
             </span>
           </figcaption>
         </button>
       ) : (
-        <div className="image-placeholder absolute inset-0 flex flex-col items-center justify-center p-5 text-center">
+        <div className={`image-placeholder flex flex-col items-center justify-center p-5 text-center ${naturalRatio ? "relative min-h-[240px]" : "absolute inset-0"}`}>
           <span className="mb-3 h-px w-8 bg-[#B28A67]" />
           <span className="text-[10px] uppercase tracking-[.17em] text-[#514B46]">{photo.label}</span>
           <span className="mt-2 max-w-[250px] text-xs leading-5 text-[#7A7069]">

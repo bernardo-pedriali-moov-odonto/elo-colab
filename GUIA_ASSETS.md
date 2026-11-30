@@ -33,7 +33,7 @@ As fotografias atuais ficam em `client/public/images/`, com referências e enqua
 
 Os caminhos públicos são `/images/<arquivo>`: a pasta `public` não faz parte da URL. Os quatro novos caminhos solicitados são `/images/esterilizacao.jpg`, `/images/sala-reuniao.jpg`, `/images/atmosfera-lockers.jpg` e `/images/fachada-estacionamento.jpg`. As fotos recebidas foram otimizadas sem filtros de cor e sem metadados pessoais. As fotografias anteriores não são mais referenciadas pela interface.
 
-A Atmosfera valoriza lockers e estacionamento. A galeria Estrutura Real mantém os quatro ambientes já publicados e acrescenta esterilização e sala de reunião. O lightbox mantém as fontes e enquadramentos, com recorte de 6% no Bronze e foco de 20% nos equipamentos do laboratório.
+A Atmosfera / Ambiente Real valoriza lockers e estacionamento com as fotos inteiras em suas proporções originais, sem recortes, distorção ou zoom no hover; as legendas ficam abaixo das imagens. O lightbox dessas duas fotos também preserva a imagem completa. A galeria Estrutura Real mantém os quatro ambientes já publicados e acrescenta esterilização e sala de reunião, preservando seus enquadramentos próprios, com recorte de 6% no Bronze e foco de 20% nos equipamentos do laboratório.
 
 **Foto pendente:** não reutilizar a foto de esterilização como se fosse a sala de reunião. Enquanto `client/public/images/sala-reuniao.jpg` não for enviada, manter o placeholder editorial, sem imagem quebrada nem botão de ampliação. Para ativar a foto real, salvar o JPEG nesse caminho e recarregar a página; o carregamento da imagem habilita a ampliação automaticamente. O mesmo fallback vale para qualquer imagem indisponível; a navegação do lightbox passa somente por fotografias carregadas.
 
@@ -59,11 +59,11 @@ Editar `client/src/config/siteConfig.ts`:
 
 Não há rua ou horários inventados. A localização disponível é Brooklin Paulista · Zona Sul, São Paulo – SP.
 
-## Formulário de visita
+## Agendamento e formulário anterior
 
-`POST /api/leads` recebe `{ name, phone, specialty, interest }`, valida os dados e grava na tabela `inquiries` do PostgreSQL existente, preservando dados anteriores. `service` guarda a especialidade e `message` identifica o pedido ELO CoLab e seu interesse. A resposta de sucesso não expõe os dados pessoais.
+A seção “Agende uma visita”, incluindo o formulário, não é mais exibida na landing page. Os links existentes para `#contact` levam agora à área de localização e contato, onde o visitante pode continuar pelo WhatsApp. Nenhum cadastro anterior foi apagado.
 
-O envio registra um **pedido de visita**, não uma reserva de horário confirmada. A equipe combina o horário pessoalmente e o visitante pode continuar pelo WhatsApp.
+A infraestrutura anterior de `POST /api/leads` foi preservada, sem novas alterações no banco de dados. Esse endpoint não é acionado pela landing page sem formulário; os testes abaixo continuam sendo testes do backend existente, não de um formulário ativo na interface.
 
 ## Verificação
 

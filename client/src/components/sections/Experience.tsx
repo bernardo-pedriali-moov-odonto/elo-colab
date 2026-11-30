@@ -40,6 +40,11 @@ const inclusions = [
     title: "Sala de reunião no térreo",
     text: "Um ambiente privativo para conversar com pacientes e apresentar planejamentos.",
   },
+  {
+    icon: LockKeyhole,
+    title: "Lockers individuais privativos",
+    text: "Espaço individual para guardar materiais e pertences com mais segurança e praticidade entre atendimentos. Incluídos como diferencial para os parceiros.",
+  },
 ];
 
 const extras = [
@@ -55,7 +60,7 @@ function SterilizationSupport() {
   const [imageMissing, setImageMissing] = useState(false);
 
   return (
-    <figure className="relative min-h-[205px] overflow-hidden border border-[#D0C7BE] bg-[#E8E4DF] md:min-h-[248px]">
+    <figure className="relative border border-[#D0C7BE] bg-[#E8E4DF]">
       {!imageMissing && (
         <img
           src={`/images/${supportMedia.file}`}
@@ -64,11 +69,11 @@ function SterilizationSupport() {
           decoding="async"
           onLoad={() => setImageReady(true)}
           onError={() => setImageMissing(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-[1.025] ${imageReady ? "opacity-100" : "opacity-0"}`}
+          className={`block h-auto w-full object-contain transition-opacity duration-300 ${imageReady ? "opacity-100" : "opacity-0"}`}
         />
       )}
       {(!imageReady || imageMissing) && (
-        <div className="image-placeholder absolute inset-0 flex flex-col items-center justify-center p-5 text-center">
+        <div className={`image-placeholder flex flex-col items-center justify-center p-5 text-center ${imageMissing ? "relative min-h-[240px]" : "absolute inset-0"}`}>
           <span className="mb-3 h-px w-8 bg-[#B28A67]" />
           <span className="text-[10px] uppercase tracking-[.18em] text-[#514B46]">
             {supportMedia.label}
@@ -78,8 +83,8 @@ function SterilizationSupport() {
           </span>
         </div>
       )}
-      {imageReady && !imageMissing && <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#514B46]/80 to-transparent px-5 pb-4 pt-12">
-        <span className="text-[9px] uppercase tracking-[.18em] text-[#F7F5F2]">
+      {imageReady && !imageMissing && <figcaption className="border-t border-[#D0C7BE] px-5 py-4">
+        <span className="text-[9px] uppercase tracking-[.18em] text-[#514B46]">
           {supportMedia.caption}
         </span>
       </figcaption>}
@@ -104,8 +109,8 @@ export function Experience() {
         </FadeIn>
 
         <div className="grid gap-4 lg:grid-cols-[1.15fr_.85fr]">
-          <FadeIn>
-            <article className="h-full border border-[#D0C7BE] border-t-2 border-t-[#B28A67] bg-[#F7F5F2] p-7 md:p-10">
+          <FadeIn className="self-start">
+            <article className="border border-[#D0C7BE] border-t-2 border-t-[#B28A67] bg-[#F7F5F2] p-7 md:p-10">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <span className="text-[9px] uppercase tracking-[.2em] text-[#B28A67]">
@@ -132,30 +137,11 @@ export function Experience() {
                 ))}
               </div>
 
-              <div className="mt-2 grid gap-4 md:grid-cols-[1fr_.82fr]">
-                <div className="flex gap-4 border-t border-[#D0C7BE] pt-5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#B28A67]/50 bg-[#E8E4DF]/55 text-[#B28A67]">
-                    <LockKeyhole size={18} strokeWidth={1.5} />
-                  </span>
-                  <div>
-                    <span className="text-[8px] uppercase tracking-[.18em] text-[#B28A67]">
-                      Diferencial ELO
-                    </span>
-                    <h4 className="mt-1 text-sm font-medium text-[#514B46]">Lockers individuais privativos</h4>
-                    <p className="mt-1 text-xs leading-5 text-[#7A7069]">
-                      Espaço individual para guardar materiais e pertences com
-                      mais segurança e praticidade entre atendimentos. Incluídos como diferencial
-                      para os parceiros.
-                    </p>
-                  </div>
-                </div>
-                <SterilizationSupport />
-              </div>
             </article>
           </FadeIn>
 
-          <FadeIn delay={0.08}>
-            <article className="h-full border border-[#D0C7BE] bg-[#F7F5F2] p-7 md:p-9">
+          <FadeIn delay={0.08} className="self-start">
+            <article className="border border-[#D0C7BE] bg-[#F7F5F2] p-7 md:p-9">
               <span className="text-[9px] uppercase tracking-[.2em] text-[#7A7069]">
                 Recursos adicionais
               </span>
@@ -183,6 +169,10 @@ export function Experience() {
             </article>
           </FadeIn>
         </div>
+
+        <FadeIn delay={0.12} className="mt-4">
+          <SterilizationSupport />
+        </FadeIn>
       </div>
     </section>
   );

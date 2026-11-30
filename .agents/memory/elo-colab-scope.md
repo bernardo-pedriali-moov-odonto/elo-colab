@@ -9,6 +9,18 @@ Preservar as fontes atuais e manter e adaptar a estrutura atual de seções ao c
 
 **How to apply:** Na adaptação para ELO CoLab, manter a identidade sofisticada existente, usando o conteúdo e a paleta ELO sem substituir a tipografia. Não reaproveitar as fotos da clínica anterior; enquanto as novas não forem enviadas, usar placeholders identificados. Informações faltantes também devem ser placeholders.
 
+Em “Ambiente Real”, manter as imagens inteiras na proporção original, sem cortar ou distorcer, mesmo que seja preciso reduzir seu tamanho.
+
+**Why:** O usuário enfatizou “SEM CORTAR OU DISTORCER AS IMAGENS” nessa parte da página.
+
+**How to apply:** Não reintroduzir recortes por preenchimento, alturas forçadas ou zoom no hover que esconda partes dessas fotos.
+
+A seção “Agende uma visita” com formulário foi retirada a pedido do usuário; preservar os demais contatos e o acesso ao WhatsApp.
+
+**Why:** O usuário pediu a retirada de toda essa seção.
+
+**How to apply:** Não reintroduzir o formulário em revisões visuais. Manter os botões de visita funcionando pela área de contato existente, sem apagar registros anteriores.
+
 O Consultório Bronze possui layout compacto sem mesa de atendimento; todo parceiro que loca a sala tem acesso à sala de reunião no piso térreo.
 
 **Why:** O novo anexo de atualização do usuário substituiu a orientação anterior de que o Bronze tinha mesa.

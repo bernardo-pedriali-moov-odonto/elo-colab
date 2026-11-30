@@ -8,7 +8,6 @@ import { Specialist } from "@/components/sections/Specialist";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQ } from "@/components/sections/FAQ";
 import { Location } from "@/components/sections/Location";
-import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
@@ -28,8 +27,9 @@ export default function Home() {
       </div>
       <Testimonials />
       <FAQ />
-      <Location />
-      <Contact />
+      <div id="contact" className="scroll-mt-[var(--elo-anchor-gap)]">
+        <Location />
+      </div>
       <Footer />
       <FloatingWhatsApp />
     </main>

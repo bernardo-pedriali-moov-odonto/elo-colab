@@ -139,10 +139,11 @@ export function ClinicVideo() {
           </FadeIn>
 
           <div className="grid gap-4 md:grid-cols-[1.12fr_.88fr]">
-            <FadeIn className="min-h-[310px] md:min-h-[440px]">
-              <div className="grid h-full min-h-[310px] grid-rows-[minmax(210px,1fr)_auto] border border-[#D0C7BE] bg-[#F7F5F2] md:min-h-[440px] md:grid-rows-[1fr_auto]">
+            <FadeIn>
+              <div className="border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[0]}
+                  naturalRatio
                   loaded={loaded.has(atmosphere[0].key)}
                   unavailable={unavailable.has(atmosphere[0].key)}
                   onLoad={() => markLoaded(atmosphere[0].key)}
@@ -162,10 +163,11 @@ export function ClinicVideo() {
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.08} className="min-h-[310px] md:min-h-[440px]">
-              <div className="grid h-full min-h-[310px] grid-rows-[minmax(210px,1fr)_auto] border border-[#D0C7BE] bg-[#F7F5F2] md:min-h-[440px] md:grid-rows-[1fr_auto]">
+            <FadeIn delay={0.08}>
+              <div className="border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[1]}
+                  naturalRatio
                   loaded={loaded.has(atmosphere[1].key)}
                   unavailable={unavailable.has(atmosphere[1].key)}
                   onLoad={() => markLoaded(atmosphere[1].key)}
@@ -261,7 +263,7 @@ export function ClinicVideo() {
               src={`/images/${activePhoto.file}`}
               alt={activePhoto.label}
               onError={() => markUnavailable(activePhoto.key)}
-              className={`block max-h-[70vh] max-w-[80vw] object-contain ${activePhoto.lightboxClassName}`}
+              className={`block max-h-[70vh] max-w-[80vw] object-contain ${activePhoto.key === "lockers" || activePhoto.key === "parking" ? "" : activePhoto.lightboxClassName}`}
             /></div>
             <figcaption className="mt-4 max-w-2xl text-center">
               <span className="text-[10px] uppercase tracking-[.2em] text-[#F7F5F2]">
