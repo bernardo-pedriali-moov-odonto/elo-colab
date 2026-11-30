@@ -3,11 +3,11 @@ name: Identidade e adaptação ELO CoLab
 description: Prioridade das fontes e estrutura existentes sobre o prompt genérico de coworking.
 ---
 
-Preservar as fontes atuais e manter e adaptar a estrutura atual de seções ao conteúdo ELO CoLab, em vez de trocar pela tipografia e sequência de seções do prompt enviado.
+Usar Montserrat Light/Regular conforme a atualização mais recente aprovada; manter e adaptar a sequência atual de seções ao conteúdo ELO CoLab.
 
-**Why:** O usuário confirmou explicitamente essas duas escolhas ao esclarecer os conflitos entre sua mensagem e o prompt anexado.
+**Why:** A atualização de Hero e Consultórios aprovada pelo usuário especificou Montserrat, substituindo a decisão tipográfica anterior.
 
-**How to apply:** Na adaptação para ELO CoLab, manter a identidade sofisticada existente, usando o conteúdo e a paleta ELO sem substituir a tipografia. Não reaproveitar as fotos da clínica anterior; enquanto as novas não forem enviadas, usar placeholders identificados. Informações faltantes também devem ser placeholders.
+**How to apply:** Em futuras alterações, manter Montserrat e a identidade visual da ELO. Preservar a sequência de seções e usar placeholders identificados para imagens ou informações pendentes, sem reutilizar fotos de outra clínica.
 
 Em “Ambiente Real”, manter a foto dos lockers inteira, sem distorção. Na foto do estacionamento, cortar apenas o topo excedente, preservando a fachada da clínica e as vagas. Manter somente o segundo bloco de descrição abaixo de cada foto.
 
