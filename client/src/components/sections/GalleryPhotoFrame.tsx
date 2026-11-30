@@ -8,6 +8,7 @@ export type GalleryPhoto = (typeof spaceMedia)[keyof typeof spaceMedia] & {
 type GalleryPhotoFrameProps = {
   photo: GalleryPhoto;
   naturalRatio?: boolean;
+  contain?: boolean;
   hideCaption?: boolean;
   crop?: boolean;
   loaded: boolean;
@@ -18,10 +19,10 @@ type GalleryPhotoFrameProps = {
 };
 
 export function GalleryPhotoFrame({
-  photo, naturalRatio = false, hideCaption = false, crop = false, loaded, unavailable, onLoad, onError, onOpen,
+  photo, naturalRatio = false, contain = false, hideCaption = false, crop = false, loaded, unavailable, onLoad, onError, onOpen,
 }: GalleryPhotoFrameProps) {
   return (
-    <figure className={`relative border border-[#D0C7BE] ${naturalRatio ? "bg-[#F7F5F2]" : crop ? "box-content aspect-[9/8] overflow-hidden bg-[#F7F5F2]" : "h-full min-h-0 overflow-hidden"}`}>
+    <figure className={`relative border border-[#D0C7BE] ${naturalRatio ? "bg-[#F7F5F2]" : crop || contain ? "box-content aspect-[9/8] shrink-0 overflow-hidden bg-[#F7F5F2]" : "h-full min-h-0 overflow-hidden"}`}>
       {!unavailable && !loaded && (
         <img
           src={`/images/${photo.file}`}
@@ -47,7 +48,9 @@ export function GalleryPhotoFrame({
             loading="lazy"
             decoding="async"
             onError={onError}
-            className={naturalRatio
+            className={contain
+              ? "block h-full w-full object-contain"
+              : naturalRatio
               ? "block h-auto w-full object-contain"
               : crop
                 ? "block h-full w-full object-cover object-bottom"

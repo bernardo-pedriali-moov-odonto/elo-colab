@@ -138,14 +138,12 @@ export function ClinicVideo() {
             </p>
           </FadeIn>
 
-          {/* Match image heights using their ratios (1800/1033 and 9/8).
-              The 4px basis accounts for each card's two nested borders. */}
-          <div className="flex flex-col gap-4 md:flex-row">
-            <FadeIn className="min-w-0 md:flex-[1600_1_4px]">
-              <div className="border border-[#D0C7BE] bg-[#F7F5F2]">
+          <div className="grid auto-rows-fr gap-4 md:grid-cols-2">
+            <FadeIn className="h-full min-w-0">
+              <div className="flex h-full flex-col border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[0]}
-                  naturalRatio
+                  contain
                   hideCaption
                   loaded={loaded.has(atmosphere[0].key)}
                   unavailable={unavailable.has(atmosphere[0].key)}
@@ -166,8 +164,8 @@ export function ClinicVideo() {
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.08} className="min-w-0 md:flex-[1033_1_4px]">
-              <div className="border border-[#D0C7BE] bg-[#F7F5F2]">
+            <FadeIn delay={0.08} className="h-full min-w-0">
+              <div className="flex h-full flex-col border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[1]}
                   crop
@@ -193,7 +191,7 @@ export function ClinicVideo() {
         </div>
       </section>
 
-      <section id="gallery" data-nav-theme="light" className="bg-[#E8E4DF] pb-24 pt-20 md:pb-32 md:pt-24">
+      <section id="gallery" data-nav-theme="light" className="bg-[#E8E4DF] pb-12 pt-20 md:pb-16 md:pt-24">
         <div className="section-shell">
           <FadeIn className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
             <div>

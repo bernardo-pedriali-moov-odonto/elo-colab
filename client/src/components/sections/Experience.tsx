@@ -94,23 +94,29 @@ function SterilizationSupport() {
 
 export function Experience() {
   return (
-    <section id="experience" data-nav-theme="light" className="bg-[#E8E4DF] py-24 md:py-32">
+    <section id="experience" data-nav-theme="light" className="bg-[#E8E4DF] py-14 md:py-20">
       <div className="section-shell">
-        <FadeIn className="mb-12 max-w-3xl">
-          <span className="editorial-label">ESTRUTURA COMPLETA</span>
-          <h2 className="section-title mt-4">
-            Tudo organizado para você focar{" "}
-            <em className="italic text-[#B28A67]">exclusivamente no paciente.</em>
-          </h2>
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#7A7069]">
-            Uma base cuidadosa para a rotina do dentista parceiro — com comodidades e áreas de apoio
-            incluídas no período reservado.
-          </p>
-        </FadeIn>
+        <div className="grid gap-5 md:gap-6 lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:items-start">
+          <FadeIn className="lg:col-start-2 lg:row-start-1">
+            <div className="max-w-3xl">
+              <span className="editorial-label">ESTRUTURA COMPLETA</span>
+              <h2 className="section-title mt-4">
+                Tudo organizado para você focar{" "}
+                <em className="italic text-[#B28A67]">exclusivamente no paciente.</em>
+              </h2>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-[#7A7069]">
+                Uma base cuidadosa para a rotina do dentista parceiro — com comodidades e áreas de apoio
+                incluídas no período reservado.
+              </p>
+            </div>
+          </FadeIn>
 
-        <div className="grid gap-4 lg:grid-cols-[1.15fr_.85fr]">
-          <FadeIn className="self-start">
-            <article className="border border-[#D0C7BE] border-t-2 border-t-[#B28A67] bg-[#F7F5F2] p-7 md:p-10">
+          <FadeIn className="lg:col-start-1 lg:row-start-1 lg:row-span-3 lg:pt-1">
+            <SterilizationSupport />
+          </FadeIn>
+
+          <FadeIn className="lg:col-start-2 lg:row-start-2">
+            <article className="border border-[#D0C7BE] border-t-2 border-t-[#B28A67] bg-[#F7F5F2] p-6 md:p-8">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <span className="text-[9px] uppercase tracking-[.2em] text-[#B28A67]">
@@ -123,7 +129,7 @@ export function Experience() {
                 </span>
               </div>
 
-              <div className="mt-8 grid gap-x-6 sm:grid-cols-2">
+              <div className="mt-6 grid gap-x-6 sm:grid-cols-2">
                 {inclusions.map(({ icon: Icon, title, text }) => (
                   <div key={title} className="flex gap-4 border-t border-[#D0C7BE]/70 py-5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#D0C7BE] text-[#B28A67]">
@@ -136,12 +142,11 @@ export function Experience() {
                   </div>
                 ))}
               </div>
-
             </article>
           </FadeIn>
 
-          <FadeIn delay={0.08} className="self-start">
-            <article className="border border-[#D0C7BE] bg-[#F7F5F2] p-7 md:p-9">
+          <FadeIn delay={0.08} className="lg:col-start-2 lg:row-start-3">
+            <article className="border border-[#D0C7BE] bg-[#F7F5F2] p-6 md:p-8">
               <span className="text-[9px] uppercase tracking-[.2em] text-[#7A7069]">
                 Recursos adicionais
               </span>
@@ -169,10 +174,6 @@ export function Experience() {
             </article>
           </FadeIn>
         </div>
-
-        <FadeIn delay={0.12} className="mt-4">
-          <SterilizationSupport />
-        </FadeIn>
       </div>
     </section>
   );
