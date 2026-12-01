@@ -63,7 +63,7 @@ Não há rua ou horários inventados. A localização disponível é Brooklin Pa
 
 A seção “Agende uma visita”, incluindo o formulário, não é mais exibida na landing page. Os links existentes para `#contact` levam agora à área de localização e contato, onde o visitante pode continuar pelo WhatsApp. Nenhum cadastro anterior foi apagado.
 
-A infraestrutura anterior de `POST /api/leads` foi preservada, sem novas alterações no banco de dados. Esse endpoint não é acionado pela landing page sem formulário; os testes abaixo continuam sendo testes do backend existente, não de um formulário ativo na interface.
+A infraestrutura anterior de `POST /api/leads` foi preservada no código-fonte, sem novas alterações no banco de dados, mas não faz parte do pacote estático de hospedagem. Esse endpoint não é acionado pela landing page sem formulário; os testes abaixo continuam sendo testes do backend existente, não de um formulário ativo na interface.
 
 ## Verificação
 

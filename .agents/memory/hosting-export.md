@@ -1,10 +1,10 @@
 ---
 name: Exportação para hospedagem externa
-description: Separar o pacote PHP compartilhado do servidor Node sem alterar a persistência original.
+description: Use exportação estática como padrão atual e Node/PostgreSQL apenas se o plano exigir servidor.
 ---
 
-O usuário pediu uma entrega transferível para hospedagens como Hostinger, HostGator e Plesk, mas não soube informar os recursos do plano.
+O destino de hospedagem continua indefinido. Como o formulário foi removido da landing page, a exportação principal deve ser estática, sem APIs, PHP, banco, dados ou segredos. A alternativa Node/PostgreSQL permanece separada para planos que exigem um servidor.
 
-**Why:** A hospedagem de destino ainda não foi escolhida; apenas compilar o frontend deixaria o formulário sem backend.
+**Why:** A página atual não possui envio de cadastros; empacotar o receptor PHP antigo criaria um endpoint público sem formulário. O usuário ainda não escolheu o plano.
 
-**How to apply:** Manter a alternativa original Node/PostgreSQL e uma exportação separada para PHP. Não trocar o armazenamento original nem exportar cadastros/segredos automaticamente. No pacote PHP, exigir armazenamento fora da raiz pública. Não prometer compatibilidade total sem testar o plano final.
+**How to apply:** Validar o ZIP estático e suas referências antes de entregar. Manter a opção Node/PostgreSQL em arquivo separado e sem credenciais/cadastros. Não prometer compatibilidade final antes de testar o plano e as configurações reais do provedor; não alterar DNS nem e-mail durante a geração dos arquivos.

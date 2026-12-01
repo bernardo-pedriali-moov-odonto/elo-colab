@@ -63,7 +63,7 @@ try {
     `APROVADO: integridade SHA-256 de ${sums.length} arquivos.`,
     "APROVADO: servidor de produção exportado iniciou e respondeu HTTP 200.",
     "APROVADO: referências HTML e fontes locais acessíveis.",
-    "APROVADO: formulário rejeitou cadastro inválido e salvou pedido válido no PostgreSQL.",
+    "APROVADO: a API preservada rejeitou cadastro inválido e gravou um pedido de teste no PostgreSQL.",
     "O registro sintético foi removido. O plano de destino ainda precisa ser configurado e testado.",
   ].join("\n"));
   console.log("Pacote Node extraído: integridade, servidor, arquivos e PostgreSQL aprovados.");

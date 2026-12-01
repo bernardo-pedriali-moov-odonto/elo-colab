@@ -1,54 +1,63 @@
 import assert from "node:assert/strict";
+import { createServer, type ServerResponse } from "node:http";
 import { spawn, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createServer } from "node:net";
 import { once } from "node:events";
-import { mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const artifacts = path.resolve("generated-artifacts");
+const zip = path.join(artifacts, "elo-colab-site-estatico.zip");
 const extracted = await mkdtemp(path.join(artifacts, "hosting-test-"));
-execFileSync("unzip", ["-q", path.join(artifacts, "elo-colab-hospedagem-php.zip"), "-d", extracted]);
+execFileSync("unzip", ["-q", zip, "-d", extracted]);
 const publicDir = path.join(extracted, "site-publico");
-const privateDir = path.join(extracted, "elo-private");
 const checks: string[] = [];
 const mark = (message: string) => { checks.push(message); console.log(`OK: ${message}`); };
-const probe = createServer();
-probe.listen(0, "127.0.0.1");
-await once(probe, "listening");
-const address = probe.address();
-assert(address && typeof address !== "string");
-const port = address.port;
-await new Promise<void>((resolve) => probe.close(() => resolve()));
-const php = spawn("php", ["-S", `127.0.0.1:${port}`, "-t", publicDir], { stdio: "pipe" });
-let log = "";
-php.stderr.on("data", (chunk) => { log += chunk.toString(); });
-const base = `http://127.0.0.1:${port}`;
-const endpoint = `${base}/api/leads.php`;
-const valid = {
-  name: "Teste Automatizado",
-  phone: "(11) 99999-0000",
-  specialty: "Teste de transferência",
-  interest: "Locação por hora",
+
+const mime: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".woff2": "font/woff2",
+  ".txt": "text/plain; charset=utf-8",
 };
-const send = (body: unknown, headers: Record<string, string> = {}) => fetch(endpoint, {
-  method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body),
+const server = createServer(async (request, response: ServerResponse) => {
+  try {
+    const pathname = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
+    const filename = path.resolve(publicDir, `.${pathname === "/" ? "/index.html" : pathname}`);
+    if (!filename.startsWith(`${publicDir}${path.sep}`)) {
+      response.writeHead(403).end();
+      return;
+    }
+    const file = await stat(filename);
+    if (!file.isFile()) {
+      response.writeHead(404).end();
+      return;
+    }
+    response.writeHead(200, { "Content-Type": mime[path.extname(filename)] ?? "application/octet-stream" });
+    response.end(await readFile(filename));
+  } catch {
+    response.writeHead(404).end();
+  }
 });
+server.listen(0, "127.0.0.1");
+await once(server, "listening");
+const address = server.address();
+assert(address && typeof address !== "string");
+const base = `http://127.0.0.1:${address.port}`;
+const checksums = (await readFile(path.join(extracted, "SHA256SUMS.txt"), "utf8")).trim().split("\n");
 
 try {
-  for (let attempt = 0; attempt < 80; attempt++) {
-    try { await fetch(base); break; } catch {
-      if (php.exitCode !== null) throw new Error(`PHP não iniciou: ${log}`);
-      await new Promise((resolve) => setTimeout(resolve, 100));
-    }
-  }
-  const sums = (await readFile(path.join(extracted, "SHA256SUMS.txt"), "utf8")).trim().split("\n");
-  for (const line of sums) {
+  for (const line of checksums) {
     const [hash, filename] = line.split("  ");
-    const content = await readFile(path.join(extracted, filename));
-    assert.equal(createHash("sha256").update(content).digest("hex"), hash, filename);
+    assert(filename && !path.isAbsolute(filename) && !filename.split("/").includes(".."));
+    assert.equal(createHash("sha256").update(await readFile(path.join(extracted, filename))).digest("hex"), hash, filename);
   }
-  mark(`Integridade SHA-256 de ${sums.length} arquivos extraídos do ZIP`);
+  mark(`Integridade SHA-256 de ${checksums.length} arquivos do ZIP`);
+
   const index = await fetch(base);
   assert.equal(index.status, 200);
   const html = await index.text();
@@ -57,7 +66,8 @@ try {
   for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) {
     assert.equal((await fetch(base + url)).status, 200, url);
   }
-  mark("Página compilada e referências iniciais acessíveis sem recursos do Replit");
+  mark("Página principal e recursos referenciados carregam sem Replit ou fontes externas");
+
   for (const directory of ["images", "brand", "fonts"]) {
     for (const filename of await readdir(path.join(publicDir, directory))) {
       const response = await fetch(`${base}/${directory}/${filename}`);
@@ -68,74 +78,44 @@ try {
   const css = await readFile(path.join(publicDir, "fonts/fonts.css"), "utf8");
   assert.doesNotMatch(css, /https?:/);
   for (const [, url] of css.matchAll(/url\(([^)]+)\)/g)) {
-    assert.equal((await fetch(base + url)).status, 200, url);
+    assert.equal((await fetch(new URL(url.replaceAll("'", "").replaceAll('"', ""), `${base}/fonts/fonts.css`))).status, 200, url);
   }
-  mark("Todas as imagens, marcas, fontes locais e licenças presentes");
-  const jsFiles = (await readdir(path.join(publicDir, "assets"))).filter((f) => f.endsWith(".js"));
-  const scripts = (await Promise.all(jsFiles.map((f) => readFile(path.join(publicDir, "assets", f), "utf8")))).join("\n");
-  assert.match(scripts, /\/api\/leads\.php/);
+  mark("Todas as imagens, logos e fontes locais estão incluídas e acessíveis");
+
+  const assetsDir = path.join(publicDir, "assets");
+  const jsFiles = (await readdir(assetsDir)).filter((filename) => filename.endsWith(".js"));
+  const scripts = (await Promise.all(jsFiles.map((filename) => readFile(path.join(assetsDir, filename), "utf8")))).join("\n");
   assert.match(scripts, /5511974645055/);
   assert.match(scripts, /instagram\.com\/clinicaelo\.colab/);
+  assert.doesNotMatch(scripts, /\/api\/leads|\/api\/inquiries|\/api\/leads\.php|VITE_LEADS_ENDPOINT/);
   assert.doesNotMatch(scripts, /replit\.dev|replit\.app|localhost:5000|\/@vite\/client/);
-  mark("Formulário compilado para PHP; WhatsApp e Instagram oficiais preservados");
-  assert.equal((await fetch(endpoint)).status, 405);
-  assert.equal((await send(valid, { "Content-Type": "text/plain" })).status, 415);
-  assert.equal((await send(valid, { Origin: "https://exemplo-nao-autorizado.invalid" })).status, 403);
-  const malformed = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{invalid" });
-  assert.equal(malformed.status, 400);
-  for (const value of [
-    null, [], {}, { ...valid, name: "Ana" }, { ...valid, name: "a".repeat(151) },
-    { ...valid, phone: "20999990000" }, { ...valid, phone: [] },
-    { ...valid, specialty: "a".repeat(151) }, { ...valid, interest: "Inválido" },
-  ]) assert.equal((await send(value)).status, 400, JSON.stringify(value));
-  assert.equal((await send({ ...valid, specialty: "a".repeat(17000) })).status, 413);
-  mark("Validação de campos, método, JSON, origem e tamanho de requisição");
-  // Missing storage must fail explicitly, never produce a false success.
-  await rename(path.join(privateDir, "data"), path.join(privateDir, "data-disabled"));
-  try { assert.equal((await send(valid)).status, 503); }
-  finally { await rename(path.join(privateDir, "data-disabled"), path.join(privateDir, "data")); }
-  mark("Falha de armazenamento não exibe confirmação de sucesso");
-  const first = await send(valid);
-  assert.equal(first.status, 201);
-  const result = await first.json();
-  assert.match(result.id, /^[a-f0-9]{32}$/);
-  assert.equal(result.name, undefined);
-  assert.equal(result.phone, undefined);
-  assert(result.message);
-  assert.equal(first.headers.get("cache-control"), "no-store");
-  const interests = [
-    "Locação por período", "Consultório + Laboratório Digital",
-    "Conhecer o espaço e programa de vantagens",
-  ];
-  for (const interest of interests) assert.equal((await send({ ...valid, interest })).status, 201);
-  const concurrent = await Promise.all(Array.from({ length: 6 }, () => send(valid)));
-  assert(concurrent.every((response) => response.status === 201));
-  assert.equal((await send(valid)).status, 429);
-  const dataFiles = await readdir(path.join(privateDir, "data"));
-  const leadFile = dataFiles.find((filename) => /^leads-.*\.jsonl$/.test(filename));
-  assert(leadFile);
-  const rows = (await readFile(path.join(privateDir, "data", leadFile), "utf8")).trim().split("\n").map((line) => JSON.parse(line));
-  assert.equal(rows.length, 10);
-  assert.equal(new Set(rows.map((row) => row.id)).size, 10);
-  assert(rows.every((row) => row.phone === "11999990000"));
-  assert(rows.some((row) => row.interest === interests[2]));
-  mark("Gravação real de 10 pedidos, IDs únicos, normalização e limite de envios");
-  for (const target of ["/elo-private/contract.json", "/elo-private/receiver.php", `/elo-private/data/${leadFile}`]) {
-    assert.equal((await fetch(base + target)).status, 404);
-  }
-  mark("Cadastros e processamento privado inacessíveis pela raiz pública");
+  mark("Links oficiais de contato estão no build e nenhum formulário/API inativo foi incluído");
+
+  const files = await readdir(publicDir);
+  assert(files.includes(".htaccess"));
+  assert(!files.includes("api"));
+  assert(!files.includes("elo-private"));
+  const forbidden = await readdir(publicDir, { recursive: true });
+  assert(!forbidden.some((filename) => /\.(php|env|jsonl?)$/i.test(String(filename))));
+  assert(!forbidden.some((filename) => /(^|\/)(node_modules|elo-private)(\/|$)/i.test(String(filename))));
+  mark("Pacote estático não contém PHP, banco de dados, arquivos privados ou segredos");
+
+  const guide = await readFile(path.join(extracted, "LEIA-ME-INSTALACAO.md"), "utf8");
+  assert.match(guide, /não precisa de PHP, Node\.js, PostgreSQL/);
+  assert.match(guide, /não muda registros de e-mail \(MX\)/);
   await writeFile(path.join(artifacts, "VALIDACAO-HOSPEDAGEM.txt"), [
-    "ELO CoLab — validação do ZIP para hospedagem PHP",
+    "ELO CoLab — validação do pacote estático para hospedagem",
     `Data: ${new Date().toISOString()}`,
     ...checks.map((check) => `APROVADO: ${check}`),
     "",
-    "Ambiente: PHP CLI, servidor HTTP de teste; arquivos extraídos do ZIP.",
-    "Apache/LiteSpeed/Nginx e permissões do provedor final ainda exigem conferência.",
-    "Os cadastros sintéticos foram removidos com o diretório temporário de teste.",
+    "Ambiente: arquivos extraídos do ZIP servidos por HTTP local no Node.js.",
+    "Apache/LiteSpeed, Nginx, painel e DNS do provedor final ainda precisam de conferência.",
+    "O pacote não contém banco de dados, registros, segredos ou uma função de formulário.",
   ].join("\n"));
+  console.log("Pacote estático extraído e verificado com sucesso.");
 } finally {
-  const stopped = once(php, "exit");
-  php.kill();
+  const stopped = once(server, "close");
+  server.close();
   await stopped;
   await rm(extracted, { recursive: true, force: true });
 }

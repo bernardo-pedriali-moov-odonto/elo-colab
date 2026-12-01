@@ -1,6 +1,6 @@
 # ELO CoLab — alternativa Node.js + PostgreSQL
 
-Use esta versão somente se o plano permitir processos Node.js e conexão com PostgreSQL. Hospedagem PHP compartilhada deve usar o outro ZIP.
+Use esta versão somente se o plano permitir processos Node.js e conexão com PostgreSQL. Para hospedagem compartilhada ou somente estática, use o ZIP `elo-colab-site-estatico.zip`.
 
 ## Conteúdo
 
@@ -20,11 +20,11 @@ Não há credenciais, banco de dados, cadastros ou `.env` no pacote. O servidor 
 5. Se o banco for novo, execute `schema-banco-novo.sql` nele. Se precisar preservar cadastros anteriores, faça uma migração separada e controlada; este ZIP não os inclui.
 6. Configure `NODE_ENV=production` e `PORT` conforme a hospedagem. Use `npm start` ou o arquivo de inicialização `dist/index.cjs`, conforme o painel.
 7. Encaminhe o domínio HTTPS para o processo Node com o proxy do provedor. O servidor atende na porta configurada em `PORT`.
-8. Reinicie a aplicação e confira página, imagens, fontes, galeria, WhatsApp, Instagram e um envio de formulário. Confirme o cadastro na tabela `inquiries`.
+8. Reinicie a aplicação e confira página, imagens, fontes, galeria, WhatsApp e Instagram.
 
 No Plesk, selecione a raiz da aplicação, a raiz pública `dist/public`, o modo de produção e o arquivo inicial `dist/index.cjs`, **se o módulo Node.js do plano aceitar esse formato**. Se não aceitar, peça configuração adequada ao provedor; os recursos variam por plano.
 
-O formulário Node chama `/api/leads`. Não substitua pelo endpoint PHP nem misture os dois pacotes.
+Esta versão mantém as APIs existentes, mas a landing page atual não exibe nem envia um formulário de visita. Para publicar somente a página e seus links de contato, sem banco de dados, use o pacote estático. Não misture arquivos dos dois pacotes.
 
 As configurações de SSL do PostgreSQL dependem do provedor. Confirme a forma de conexão antes de contratar; não desative a verificação de certificados para contornar erros.
 

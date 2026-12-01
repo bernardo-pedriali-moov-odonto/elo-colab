@@ -19,12 +19,40 @@ content_type = "application/octet-stream"
 id = "-4kNumwcY2dR9-Tes6Iur"
 uri = "file://generated-artifacts/elo-colab-node-postgresql.zip"
 type = "unspecified"
-title = "Alternativa — Node.js e PostgreSQL"
-description = "ZIP com servidor de produção compilado, site, dependências fixadas e instruções para plano com Node.js e PostgreSQL."
+title = "ELO CoLab — Node.js e PostgreSQL"
+description = "Alternativa para planos com suporte a Node.js 20+ e PostgreSQL. Inclui servidor compilado, instruções e schema para banco novo; não inclui cadastros nem credenciais."
 logical_id = "a7ec1f4b-54ed-4d84-89d1-a5ab045cacb8"
-content_hash = "sha256:86e33f5dbfbb4869f7c49785f5bd4039edbe1165c0c97edc243b1f73f99bbe01"
-size = 2215099
-mtime_ms = 1795556143435
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:db9d34ed-8990-4eff-8716-db5e5217c64d/a7ec1f4b-54ed-4d84-89d1-a5ab045cacb8/c7da5c4a-6a58-438e-a4a7-410feb06ca57"
-storage_version_token = "1795556182296764"
+content_hash = "sha256:bca5915c5b18f045589c157c7dbc0e9d9a4ff989893b430124d5bff1e4a58ccb"
+size = 5507418
+mtime_ms = 1796143887968
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:db9d34ed-8990-4eff-8716-db5e5217c64d/a7ec1f4b-54ed-4d84-89d1-a5ab045cacb8/d8a52734-8a3a-4504-bc51-ae0dbda38e60"
+storage_version_token = "1796144003385564"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "5O7TbBwWFBRBqPSC3ut9E"
+uri = "file://generated-artifacts/elo-colab-site-estatico.zip"
+type = "unspecified"
+title = "ELO CoLab — Hospedagem estática"
+description = "Pacote pronto para enviar à pasta pública do domínio. Inclui arquivos do site, imagens, logos, fontes locais, guia e hashes; não requer PHP, Node ou banco de dados."
+logical_id = "e042050c-8a3e-4ccf-83c5-8d63000c7318"
+content_hash = "sha256:f0ae346a17a49a05fc9082e0f80ef6b2ef8ce983df8dab92f77bb0cdcded040b"
+size = 5101333
+mtime_ms = 1796143974896
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:db9d34ed-8990-4eff-8716-db5e5217c64d/e042050c-8a3e-4ccf-83c5-8d63000c7318/dca3705d-d83f-4d40-9946-62f8594f8ede"
+storage_version_token = "1796144002854440"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "V9t9lWlfrp74HSWmGmDAz"
+uri = "file://generated-artifacts/VALIDACAO-HOSPEDAGEM.txt"
+type = "text"
+title = "Validação do pacote estático"
+description = "Resultado dos testes de integridade, carregamento de imagens, logos, fontes e ausência de arquivos privados ou dependências do Replit."
+logical_id = "a21ea835-8b53-4e52-adb0-95b7c0bd7878"
+content_hash = "sha256:887a1055bee653be48b6d3d722665db2d86ccf1539f1a00a1ea8693707484085"
+size = 760
+mtime_ms = 1796143976900
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:db9d34ed-8990-4eff-8716-db5e5217c64d/a21ea835-8b53-4e52-adb0-95b7c0bd7878/dc7b73db-6e57-4c87-8636-53ab5d5597ce"
+storage_version_token = "1796144003946353"
+content_type = "text/plain"
