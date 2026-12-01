@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --font-sans: 'Montserrat', sans-serif;
-    --font-display: 'Montserrat', sans-serif;
-    --font-serif: 'Montserrat', sans-serif;
+    --font-sans: 'DM Sans', sans-serif;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-serif: 'Libre Baskerville', serif;
     /* ELO CoLab official palette */
     --elo-bronze: #B28A67;
     --elo-off-white: #F7F5F2;

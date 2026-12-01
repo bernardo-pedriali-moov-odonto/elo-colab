@@ -2,7 +2,7 @@
 
 ## Identidade e estrutura
 
-A página usa Montserrat Light/Regular, conforme brief aprovado, e mantém a sequência de seções anterior, com conteúdo adaptado ao coworking. A paleta segue o manual ELO.
+Por confirmação do usuário, a página mantém as fontes atuais (DM Sans, Cormorant Garamond e Libre Baskerville) e a sequência de seções anterior, com conteúdo adaptado ao coworking. A paleta segue o manual ELO.
 
 ## Logotipos oficiais
 
@@ -32,13 +32,6 @@ As fotografias atuais ficam em `client/public/images/`, com referências e enqua
 | `esterilizacao-apoio.jpg` | Infraestrutura — segundo ângulo real da área de esterilização, usado como apoio ao bloco de inclusões |
 
 Os caminhos públicos são `/images/<arquivo>`: a pasta `public` não faz parte da URL. Os quatro novos caminhos solicitados são `/images/esterilizacao.jpg`, `/images/sala-reuniao.jpg`, `/images/atmosfera-lockers.jpg` e `/images/fachada-estacionamento.jpg`. As fotos recebidas foram otimizadas sem filtros de cor e sem metadados pessoais. As fotografias anteriores não são mais referenciadas pela interface.
-
-**Assets pendentes — mosaico dos consultórios:** os arquivos abaixo ainda não foram recebidos. Até o envio, a interface os representa com placeholders editoriais, sem criar ou simular fotografias:
-
-- `/images/consultorio-ambar-2.jpg`
-- `/images/consultorio-ambar-3.jpg`
-- `/images/consultorio-bronze-2.jpg`
-- `/images/consultorio-bronze-3.jpg`
 
 A Atmosfera / Ambiente Real valoriza lockers e estacionamento sem distorcer as fotos. Os lockers aparecem inteiros; no estacionamento, o topo excedente é recortado para destacar a fachada e as vagas. Cada foto é seguida apenas pelo bloco de informação com ícone, sem a legenda duplicada anterior. O lightbox dessas duas fotos preserva a imagem original completa. A galeria Estrutura Real mantém os quatro ambientes já publicados e acrescenta esterilização e sala de reunião, preservando seus enquadramentos próprios, com recorte de 6% no Bronze e foco de 20% nos equipamentos do laboratório.
 
