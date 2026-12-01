@@ -9,7 +9,7 @@ const faqs = [
   ["Como funciona o Laboratório Digital?", "O ELO CoLab conta com escaneamento intraoral e impressão 3D de alta precisão para modelos, placas de bruxismo, inlays, onlays e coroas. Os serviços laboratoriais são contratados à parte."],
   ["É possível retirar o trabalho no mesmo período?", "Em casos compatíveis, escaneamento e entrega podem acontecer no mesmo período, mediante agendamento prévio."],
   ["O que é o programa de vantagens?", "Dentistas parceiros podem acessar condições comerciais exclusivas para compra de implantes e componentes protéticos, com descontos de até 55%. Os detalhes e marcas parceiras são apresentados presencialmente."],
-  ["Onde fica o ELO CoLab?", "No Brooklin Paulista, Zona Sul de São Paulo. O endereço completo será informado pela equipe ao agendar sua visita."],
+  ["Onde fica o ELO CoLab?", "Na R. Dr. Adhemar Queiroz de Moraes, 190 - Brooklin, São Paulo - SP, 04623-060 (Zona Sul de São Paulo), com estacionamento para clientes ELO no local."],
 ] as const;
 
 export function FAQ() {

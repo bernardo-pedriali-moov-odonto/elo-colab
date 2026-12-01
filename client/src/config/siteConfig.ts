@@ -10,12 +10,11 @@ export const siteConfig = {
   whatsappNumber: "5511974645055",
   whatsappDisplay: "(11) 97464-5055",
   address: "Brooklin Paulista · Zona Sul, São Paulo – SP",
-  streetAddress: "Endereço completo a confirmar",
+  streetAddress: "R. Dr. Adhemar Queiroz de Moraes, 190 - Brooklin, São Paulo - SP, 04623-060",
   hours: "Horários a confirmar",
   instagram: "https://www.instagram.com/clinicaelo.colab",
-  mapsUrl: "",
-  // Inserir o endereço de incorporação do Google Maps após confirmar rua e número.
-  mapsEmbedUrl: "",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=R.+Dr.+Adhemar+Queiroz+de+Moraes%2C+190+-+Brooklin%2C+S%C3%A3o+Paulo+-+SP%2C+04623-060",
+  mapsEmbedUrl: "https://www.google.com/maps?q=R.+Dr.+Adhemar+Queiroz+de+Moraes,+190+-+Brooklin,+S%C3%A3o+Paulo+-+SP,+04623-060&output=embed",
   whatsappMessages: {
     hero: "Olá! Gostaria de consultar os valores para locação de consultório na ELO CoLab.",
     amber: "Olá! Gostaria de consultar os valores para locação do Consultório Âmbar na ELO CoLab.",
