@@ -14,7 +14,7 @@ const gallery: Photo[] = [
   { ...spaceMedia.bronze, key: "bronze" },
   { ...spaceMedia.lab, key: "lab" },
   { ...spaceMedia.sterilization, key: "sterilization" },
-  { ...spaceMedia.meeting, key: "meeting", pending: true },
+  { ...spaceMedia.meeting, key: "meeting" },
 ];
 const allPhotos = [...atmosphere, ...gallery];
 

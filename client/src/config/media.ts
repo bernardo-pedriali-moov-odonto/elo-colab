@@ -67,7 +67,7 @@ export const spaceMedia = {
     file: "sala-reuniao.jpg",
     label: "Sala de Reunião · Piso Térreo",
     caption: "Ambiente privativo para conversar com pacientes, realizar anamneses e apresentar planejamentos.",
-    imageClassName: "object-center",
+    imageClassName: "object-[50%_62%]",
     hoverClassName: "group-hover:scale-[1.025]",
     lightboxClassName: "object-center",
   },
