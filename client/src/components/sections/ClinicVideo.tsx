@@ -138,12 +138,12 @@ export function ClinicVideo() {
             </p>
           </FadeIn>
 
-          <div className="grid auto-rows-fr gap-4 md:grid-cols-2">
+          <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 md:grid-cols-2">
             <FadeIn className="h-full min-w-0">
-              <div className="flex h-full flex-col border border-[#D0C7BE] bg-[#F7F5F2]">
+              <div className="flex h-full flex-col overflow-hidden border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[0]}
-                  contain
+                  crop
                   hideCaption
                   loaded={loaded.has(atmosphere[0].key)}
                   unavailable={unavailable.has(atmosphere[0].key)}
@@ -151,7 +151,7 @@ export function ClinicVideo() {
                   onError={() => markUnavailable(atmosphere[0].key)}
                   onOpen={(element) => openPhoto(atmosphere[0].key, element)}
                 />
-                <div className="flex items-start gap-4 px-5 py-5 md:px-7 md:py-6">
+                <div className="flex flex-1 items-start gap-4 px-5 py-5 md:px-7 md:py-6">
                   <LockKeyhole size={19} strokeWidth={1.4} className="mt-1 shrink-0 text-[#B28A67]" />
                   <div>
                     <h3 className="text-xl">Lockers privativos</h3>
@@ -165,7 +165,7 @@ export function ClinicVideo() {
             </FadeIn>
 
             <FadeIn delay={0.08} className="h-full min-w-0">
-              <div className="flex h-full flex-col border border-[#D0C7BE] bg-[#F7F5F2]">
+              <div className="flex h-full flex-col overflow-hidden border border-[#D0C7BE] bg-[#F7F5F2]">
                 <PhotoFrame
                   photo={atmosphere[1]}
                   crop
@@ -176,7 +176,7 @@ export function ClinicVideo() {
                   onError={() => markUnavailable(atmosphere[1].key)}
                   onOpen={(element) => openPhoto(atmosphere[1].key, element)}
                 />
-                <div className="flex items-start gap-4 px-5 py-5 md:px-7 md:py-6">
+                <div className="flex flex-1 items-start gap-4 px-5 py-5 md:px-7 md:py-6">
                   <ParkingCircle size={20} strokeWidth={1.4} className="mt-1 shrink-0 text-[#B28A67]" />
                   <div>
                     <h3 className="text-xl">Estacionamento para clientes ELO</h3>

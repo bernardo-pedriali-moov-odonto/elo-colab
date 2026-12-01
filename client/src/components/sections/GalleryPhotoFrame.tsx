@@ -22,7 +22,7 @@ export function GalleryPhotoFrame({
   photo, naturalRatio = false, contain = false, hideCaption = false, crop = false, loaded, unavailable, onLoad, onError, onOpen,
 }: GalleryPhotoFrameProps) {
   return (
-    <figure className={`relative border border-[#D0C7BE] ${naturalRatio ? "bg-[#F7F5F2]" : crop || contain ? "box-content aspect-[9/8] shrink-0 overflow-hidden bg-[#F7F5F2]" : "h-full min-h-0 overflow-hidden"}`}>
+    <figure className={`relative ${naturalRatio ? "border border-[#D0C7BE] bg-[#F7F5F2]" : crop ? "aspect-[9/8] w-full shrink-0 overflow-hidden border-b border-[#D0C7BE]" : contain ? "aspect-[9/8] w-full shrink-0 overflow-hidden border-b border-[#D0C7BE]" : "h-full min-h-0 overflow-hidden border border-[#D0C7BE]"}`}>
       {!unavailable && !loaded && (
         <img
           src={`/images/${photo.file}`}
@@ -53,8 +53,8 @@ export function GalleryPhotoFrame({
               : naturalRatio
               ? "block h-auto w-full object-contain"
               : crop
-                ? "block h-full w-full object-cover object-bottom"
-              : `h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none ${photo.imageClassName} ${photo.hoverClassName}`}
+                ? `block h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none ${photo.imageClassName} ${photo.hoverClassName}`
+              : `block h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none ${photo.imageClassName} ${photo.hoverClassName}`}
           />
           {!hideCaption && <figcaption className={naturalRatio
             ? "border-t border-[#D0C7BE] px-4 py-4 text-[#514B46] md:px-6"

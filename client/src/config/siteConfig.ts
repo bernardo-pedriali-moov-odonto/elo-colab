@@ -17,11 +17,11 @@ export const siteConfig = {
   // Inserir o endereço de incorporação do Google Maps após confirmar rua e número.
   mapsEmbedUrl: "",
   whatsappMessages: {
-    hero: "Olá! Sou dentista e gostaria de consultar a disponibilidade do ELO CoLab.",
-    amber: "Olá! Gostaria de consultar a disponibilidade do Consultório Âmbar no ELO CoLab.",
-    bronze: "Olá! Gostaria de consultar a disponibilidade do Consultório Bronze no ELO CoLab.",
+    hero: "Olá! Gostaria de consultar os valores para locação de consultório na ELO CoLab.",
+    amber: "Olá! Gostaria de consultar os valores para locação do Consultório Âmbar na ELO CoLab.",
+    bronze: "Olá! Gostaria de consultar os valores para locação do Consultório Bronze na ELO CoLab.",
     digitalLab: "Olá! Gostaria de saber mais sobre o fluxo do Laboratório Digital do ELO CoLab.",
-    contact: "Olá! Vim pelo site do ELO CoLab e gostaria de conversar com a equipe.",
+    contact: "Olá! Gostaria de consultar os valores para locação de consultório na ELO CoLab.",
     general: "Olá! Gostaria de conhecer o ELO CoLab.",
   },
   interestOptions: leadInterests,
