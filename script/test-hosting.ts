@@ -85,7 +85,7 @@ try {
   const assetsDir = path.join(publicDir, "assets");
   const jsFiles = (await readdir(assetsDir)).filter((filename) => filename.endsWith(".js"));
   const scripts = (await Promise.all(jsFiles.map((filename) => readFile(path.join(assetsDir, filename), "utf8")))).join("\n");
-  assert.match(scripts, /5511974645055/);
+  assert.match(scripts, /5511972005055/);
   assert.match(scripts, /instagram\.com\/clinicaelo\.colab/);
   assert.doesNotMatch(scripts, /\/api\/leads|\/api\/inquiries|\/api\/leads\.php|VITE_LEADS_ENDPOINT/);
   assert.doesNotMatch(scripts, /replit\.dev|replit\.app|localhost:5000|\/@vite\/client/);
