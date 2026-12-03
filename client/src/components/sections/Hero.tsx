@@ -43,6 +43,7 @@ export function Hero() {
               src={`/images/${spaceMedia.lounge.file}`}
               alt=""
               loading="eager"
+              fetchPriority="high"
               decoding="async"
               className="h-full w-full object-cover object-center opacity-60"
             />

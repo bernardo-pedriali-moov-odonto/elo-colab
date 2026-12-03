@@ -42,5 +42,29 @@ if (Object.keys(manifest).some((filename) => /\.(php|env|jsonl?)$/i.test(filenam
 }
 await writeFile(path.join(output, "SHA256SUMS.txt"), Object.entries(manifest)
   .map(([filename, hash]) => `${hash}  ${filename}`).join("\n") + "\n");
-execFileSync("zip", ["-q", "-r", zip, "."], { cwd: output });
+
+if (process.platform === "win32") {
+  const psScript = `
+    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $src = [System.IO.Path]::GetFullPath($env:ELO_ZIP_SRC)
+    $dst = [System.IO.Path]::GetFullPath($env:ELO_ZIP_DST)
+    if (Test-Path $dst) { Remove-Item $dst -Force }
+    $archive = [System.IO.Compression.ZipFile]::Open($dst, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+      Get-ChildItem -Path $src -Recurse -File -Force | ForEach-Object {
+        $rel = $_.FullName.Substring($src.Length).TrimStart('\\', '/').Replace('\\', '/')
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+      }
+    } finally {
+      $archive.Dispose()
+    }
+  `;
+  execFileSync("powershell", ["-NoProfile", "-Command", psScript], {
+    stdio: "inherit",
+    env: { ...process.env, ELO_ZIP_SRC: output, ELO_ZIP_DST: zip },
+  });
+} else {
+  execFileSync("zip", ["-q", "-r", zip, "."], { cwd: output });
+}
 console.log(`Pacote estático criado: ${path.relative(process.cwd(), zip)} (${Object.keys(manifest).length} arquivos).`);

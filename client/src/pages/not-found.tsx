@@ -1,21 +1,23 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-white">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-[#3f3730]">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-[#3f3730]/75">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <main className="flex min-h-[100dvh] w-full items-center justify-center bg-[#F7F5F2] px-6 text-[#514B46]">
+      <div className="w-full max-w-md border border-[#D0C7BE] bg-white p-8 text-center">
+        <p className="editorial-label">ERRO 404</p>
+        <h1 className="mt-4 text-3xl font-light tracking-[-.03em]">
+          Página não encontrada
+        </h1>
+        <p className="mt-3 text-sm leading-6 text-[#7A7069]">
+          O endereço que você acessou não existe ou foi movido.
+        </p>
+        <Link
+          href="/"
+          className="elo-cta mt-7 inline-flex items-center justify-center rounded-sm bg-[#B28A67] px-6 py-3.5 text-[10px] font-medium uppercase tracking-[.14em] text-[#F7F5F2] transition-colors hover:bg-[#9C7756] focus-ring"
+        >
+          Voltar para a página inicial
+        </Link>
+      </div>
+    </main>
   );
 }

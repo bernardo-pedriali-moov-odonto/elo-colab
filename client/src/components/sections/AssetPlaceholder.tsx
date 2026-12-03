@@ -20,6 +20,7 @@ export function AssetPlaceholder({ filename, label, className = "", imageClassNa
           src={src}
           alt={alt || label}
           loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
           decoding="async"
           onError={() => setMissing(true)}
           className={`absolute inset-0 h-full w-full object-cover ${imageClassName} ${onClick ? "cursor-zoom-in" : ""}`}

@@ -9,7 +9,18 @@ import path from "node:path";
 const artifacts = path.resolve("generated-artifacts");
 const zip = path.join(artifacts, "elo-colab-site-estatico.zip");
 const extracted = await mkdtemp(path.join(artifacts, "hosting-test-"));
-execFileSync("unzip", ["-q", zip, "-d", extracted]);
+if (process.platform === "win32") {
+  execFileSync("powershell", [
+    "-NoProfile",
+    "-Command",
+    "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($env:ELO_ZIP_SRC, $env:ELO_ZIP_DST)",
+  ], {
+    stdio: "inherit",
+    env: { ...process.env, ELO_ZIP_SRC: zip, ELO_ZIP_DST: extracted },
+  });
+} else {
+  execFileSync("unzip", ["-q", zip, "-d", extracted]);
+}
 const publicDir = path.join(extracted, "site-publico");
 const checks: string[] = [];
 const mark = (message: string) => { checks.push(message); console.log(`OK: ${message}`); };
