@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { X, ChevronLeft, ChevronRight, LockKeyhole, ParkingCircle } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
+import { EloCircleWatermark } from "@/components/EloCircleWatermark";
 import { spaceMedia } from "@/config/media";
+import { assetUrl } from "@/lib/assets";
 import { GalleryPhotoFrame as PhotoFrame, type GalleryPhoto as Photo } from "./GalleryPhotoFrame";
 
 const atmosphere: Photo[] = [
@@ -116,14 +118,19 @@ export function ClinicVideo() {
 
   return (
     <>
-      <section
-        id="atmosfera"
-        ref={fallbackFocusRef}
-        tabIndex={-1}
-        data-nav-theme="light"
-        className="bg-[#E8E4DF] pt-24 md:pt-32"
-      >
-        <div className="section-shell">
+      <div className="relative overflow-hidden bg-[#E8E4DF]">
+        <EloCircleWatermark
+          tone="bronze"
+          className="-right-32 top-[34%] w-[420px] rotate-[36deg] opacity-[0.08] sm:w-[580px] lg:-right-40 lg:w-[760px]"
+        />
+        <section
+          id="atmosfera"
+          ref={fallbackFocusRef}
+          tabIndex={-1}
+          data-nav-theme="light"
+          className="pt-24 md:pt-32"
+        >
+          <div className="section-shell relative z-10">
           <FadeIn className="mb-10 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end">
             <div>
               <span className="editorial-label">AMBIENTE REAL</span>
@@ -191,8 +198,8 @@ export function ClinicVideo() {
         </div>
       </section>
 
-      <section id="gallery" data-nav-theme="light" className="bg-[#E8E4DF] pb-12 pt-20 md:pb-16 md:pt-24">
-        <div className="section-shell">
+      <section id="gallery" data-nav-theme="light" className="pb-12 pt-20 md:pb-16 md:pt-24">
+        <div className="section-shell relative z-10">
           <FadeIn className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
             <div>
               <span className="editorial-label">ESTRUTURA REAL</span>
@@ -231,6 +238,7 @@ export function ClinicVideo() {
           </div>
         </div>
       </section>
+      </div>
 
       {active !== null && activePhoto && (
         <div
@@ -262,7 +270,7 @@ export function ClinicVideo() {
           </button>
           <figure className="flex max-h-[82vh] max-w-[80vw] flex-col items-center">
             <div className="max-h-[70vh] max-w-[80vw] overflow-hidden"><img
-              src={`/images/${activePhoto.file}`}
+              src={assetUrl(`images/${activePhoto.file}`)}
               alt={activePhoto.label}
               onError={() => markUnavailable(activePhoto.key)}
               className={`block max-h-[70vh] max-w-[80vw] object-contain ${activePhoto.key === "lockers" || activePhoto.key === "parking" ? "" : activePhoto.lightboxClassName}`}

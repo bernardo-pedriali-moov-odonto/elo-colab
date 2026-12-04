@@ -14,7 +14,9 @@ import {
   Zap,
 } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
+import { EloCircleWatermark } from "@/components/EloCircleWatermark";
 import { spaceMedia } from "@/config/media";
+import { assetUrl } from "@/lib/assets";
 
 const supportMedia = spaceMedia.sterilizationSupport;
 const inclusions = [
@@ -67,7 +69,7 @@ function SterilizationSupport() {
       <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden bg-[#E8E4DF] lg:aspect-auto lg:min-h-[360px]">
         {!imageMissing && (
           <img
-            src={`/images/${supportMedia.file}`}
+            src={assetUrl(`images/${supportMedia.file}`)}
             alt={supportMedia.label}
             loading="lazy"
             decoding="async"
@@ -101,8 +103,12 @@ function SterilizationSupport() {
 
 export function Experience() {
   return (
-    <section id="experience" data-nav-theme="light" className="bg-[#E8E4DF] py-12 md:py-14 lg:py-10">
-      <div className="section-shell">
+    <section id="experience" data-nav-theme="light" className="relative overflow-hidden bg-[#E8E4DF] py-12 md:py-14 lg:py-10">
+      <EloCircleWatermark
+        tone="bronze"
+        className="-left-24 -top-20 w-[360px] -rotate-[14deg] opacity-[0.085] sm:w-[460px] lg:-left-28 lg:-top-24 lg:w-[540px]"
+      />
+      <div className="section-shell relative z-10">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-7">
           <FadeIn className="h-full lg:col-span-5">
             <SterilizationSupport />

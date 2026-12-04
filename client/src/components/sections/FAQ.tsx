@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
+import { EloCircleWatermark } from "@/components/EloCircleWatermark";
 
 const faqs = [
   ["Como funciona a locação dos consultórios?", "Os consultórios podem ser locados por hora ou por período. Consulte a equipe sobre disponibilidade, formatos e condições para o seu fluxo de atendimento."],
@@ -25,8 +26,12 @@ export function FAQ() {
   };
 
   return (
-    <section id="faq" data-nav-theme="light" className="bg-[#F7F5F2] py-24 md:py-32 lg:py-16">
-      <div className="mx-auto max-w-4xl px-5 md:px-10 lg:max-w-7xl">
+    <section id="faq" data-nav-theme="light" className="relative overflow-hidden bg-[#F7F5F2] py-24 md:py-32 lg:py-16">
+      <EloCircleWatermark
+        tone="bronze"
+        className="-right-24 -top-20 w-[360px] rotate-[40deg] opacity-[0.07] sm:w-[460px] lg:-right-32 lg:-top-24 lg:w-[560px]"
+      />
+      <div className="relative z-10 mx-auto max-w-4xl px-5 md:px-10 lg:max-w-7xl">
         <FadeIn>
           <span className="editorial-label">PARA COMEÇAR COM CLAREZA</span>
           <h2 className="section-title mb-10 mt-5 lg:mb-8 lg:mt-3 lg:text-5xl">

@@ -1,4 +1,5 @@
 import type { spaceMedia } from "@/config/media";
+import { assetUrl } from "@/lib/assets";
 
 export type GalleryPhoto = (typeof spaceMedia)[keyof typeof spaceMedia] & {
   key: string;
@@ -25,7 +26,7 @@ export function GalleryPhotoFrame({
     <figure className={`relative ${naturalRatio ? "border border-[#D0C7BE] bg-[#F7F5F2]" : crop ? "aspect-[9/8] w-full shrink-0 overflow-hidden border-b border-[#D0C7BE]" : contain ? "aspect-[9/8] w-full shrink-0 overflow-hidden border-b border-[#D0C7BE]" : "h-full min-h-0 overflow-hidden border border-[#D0C7BE]"}`}>
       {!unavailable && !loaded && (
         <img
-          src={`/images/${photo.file}`}
+          src={assetUrl(`images/${photo.file}`)}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -43,7 +44,7 @@ export function GalleryPhotoFrame({
           onClick={(event) => onOpen(event.currentTarget)}
         >
           <img
-            src={`/images/${photo.file}`}
+            src={assetUrl(`images/${photo.file}`)}
             alt={photo.label}
             loading="lazy"
             decoding="async"

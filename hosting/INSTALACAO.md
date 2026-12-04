@@ -1,8 +1,8 @@
-# ELO CoLab — instalação do site estático
+# ELO CoLab — instalação do site estático em `/colab`
 
 ## O que contém o pacote
 
-- `site-publico/`: site compilado, imagens, logotipos, ícone de WhatsApp, fontes e `.htaccess`.
+- `site-publico/colab/`: site compilado para o endereço `/colab/`, com imagens, logotipos, ícone de WhatsApp, fontes, `404.html` e `.htaccess`.
 - `SHA256SUMS.txt`: hashes para conferir a integridade do conteúdo.
 
 Esta versão é estática: **não precisa de PHP, Node.js, PostgreSQL, MySQL, formulário ou instalação de dependências**. A galeria, a navegação e os links de WhatsApp e Instagram funcionam no navegador. O formulário “Agende uma visita” não faz parte da versão atual do site.
@@ -14,8 +14,8 @@ Nenhum banco de dados, cadastro real, segredo, credencial ou arquivo `.env` est�
 1. Baixe e extraia `elo-colab-site-estatico.zip` no computador.
 2. No painel da hospedagem, abra o gerenciador de arquivos ou use SFTP.
 3. Localize a pasta pública do domínio — normalmente `public_html`, `httpdocs` ou `www`.
-4. Envie **todo o conteúdo de `site-publico/`** para a pasta pública, incluindo o arquivo oculto `.htaccess`.
-5. Acesse o domínio com HTTPS e confira o site em computador e celular.
+4. Envie a pasta **`colab/`** (que está dentro de `site-publico/`) para dentro da pasta pública do domínio (ficando em `public_html/colab/`), incluindo o arquivo oculto `.htaccess` dentro dela. **Não substitua os arquivos da raiz**, preservando o site principal da Elo.
+5. Acesse `https://seudominio.com.br/colab/` e confira o site em computador e celular.
 
 O domínio deve apontar para esta hospedagem para mostrar o site. Esta transferência, por si só, não muda registros de e-mail (MX) nem cria caixas postais. Não remova registros DNS de e-mail ao apontar o site.
 

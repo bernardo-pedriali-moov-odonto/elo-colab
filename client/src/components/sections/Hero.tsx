@@ -11,9 +11,11 @@ import {
   Users,
 } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
+import { EloCircleWatermark } from "@/components/EloCircleWatermark";
 import { AssetPlaceholder } from "@/components/sections/AssetPlaceholder";
 import { siteConfig, whatsappUrl } from "@/config/siteConfig";
 import { spaceMedia } from "@/config/media";
+import { assetUrl } from "@/lib/assets";
 
 const proof = [
   { icon: Clock3, label: "Consultórios prontos por hora ou período" },
@@ -34,13 +36,13 @@ export function Hero() {
       className="relative overflow-hidden bg-[#F7F5F2] pt-[var(--elo-header-height)]"
     >
       <div className="flex flex-col justify-between md:min-h-[calc(100svh-var(--elo-header-height))]">
-        <div className="relative flex flex-1 items-center">
+        <div className="relative flex flex-1 items-center overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[#514B46] md:hidden"
           >
             <img
-              src={`/images/${spaceMedia.lounge.file}`}
+              src={assetUrl(`images/${spaceMedia.lounge.file}`)}
               alt=""
               loading="eager"
               fetchPriority="high"
@@ -49,8 +51,12 @@ export function Hero() {
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#514B46]/55 via-[#514B46]/75 to-[#514B46]/90" />
           </div>
+          <EloCircleWatermark
+            tone="hero"
+            className="-left-28 top-1/2 w-[420px] -translate-y-1/2 -rotate-[18deg] opacity-[0.085] sm:w-[540px] md:opacity-[0.075] lg:-left-36 lg:w-[680px]"
+          />
 
-          <div className="section-shell relative grid w-full grid-cols-1 items-center gap-8 py-10 md:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)] md:gap-10 md:py-5 lg:gap-14 lg:py-6">
+          <div className="section-shell relative z-10 grid w-full grid-cols-1 items-center gap-8 py-10 md:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)] md:gap-10 md:py-5 lg:gap-14 lg:py-6">
             <div className="relative z-10 min-w-0">
               <FadeIn>
                 <p className="editorial-label mb-3 !text-[#E8E4DF] md:mb-4 md:!text-[#B28A67]">

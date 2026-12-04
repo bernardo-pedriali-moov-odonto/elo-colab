@@ -15,7 +15,7 @@ const local = blocks.map((block) => block.replace(/https:\/\/fonts\.gstatic\.com
     execFileSync("curl", ["-fsSL", "--retry", "2", source, "-o", `${dir}/${filename}`]);
     downloaded.add(filename);
   }
-  return `/fonts/${filename}`;
+  return `./${filename}`;
 })).join("\n\n");
 await writeFile(`${dir}/fonts.css`, local + "\n");
 for (const family of ["cormorantgaramond", "dmsans", "librebaskerville"]) {

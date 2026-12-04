@@ -1,11 +1,12 @@
 import { leadInterests } from "@shared/leads";
+import { assetUrl } from "@/lib/assets";
 
 export const siteConfig = {
   brand: "ELO CoLab",
   brandAssets: {
-    horizontal: "/brand/logo-elo-colab-horizontal.png",
-    vertical: "/brand/logo-elo-colab-vertical.jpg",
-    favicon: "/brand/favicon-elo-colab.png",
+    horizontal: assetUrl("brand/logo-elo-colab-horizontal.png"),
+    vertical: assetUrl("brand/logo-elo-colab-vertical.jpg"),
+    favicon: assetUrl("brand/favicon-elo-colab.png"),
   },
   whatsappNumber: "5511972005055",
   whatsappDisplay: "(11) 97200-5055",

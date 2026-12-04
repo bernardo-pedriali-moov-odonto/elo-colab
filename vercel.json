@@ -4,10 +4,17 @@
   "installCommand": "npm install",
   "buildCommand": "npx vite build",
   "outputDirectory": "dist/public",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/colab/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/colab/(.*)",
+      "destination": "/colab/index.html"
     }
   ]
 }

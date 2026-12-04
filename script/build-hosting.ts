@@ -7,6 +7,7 @@ import path from "node:path";
 const root = path.resolve("generated-artifacts");
 const output = path.join(root, "elo-colab-site-estatico");
 const publicDir = path.join(output, "site-publico");
+const colabDir = path.join(publicDir, "colab");
 const zip = path.join(root, "elo-colab-site-estatico.zip");
 await mkdir(root, { recursive: true });
 await rm(output, { recursive: true, force: true });
@@ -14,9 +15,9 @@ await rm(zip, { force: true });
 process.env.NODE_ENV = "production";
 await build({
   mode: "production",
-  build: { outDir: publicDir, emptyOutDir: true, sourcemap: false },
+  build: { outDir: colabDir, emptyOutDir: true, sourcemap: false },
 });
-await cp("hosting/static.htaccess", path.join(publicDir, ".htaccess"));
+await cp("hosting/static.htaccess", path.join(colabDir, ".htaccess"));
 await cp("hosting/INSTALACAO.md", path.join(output, "LEIA-ME-INSTALACAO.md"));
 
 const manifest: Record<string, string> = {};

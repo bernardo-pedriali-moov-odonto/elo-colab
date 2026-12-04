@@ -31,7 +31,11 @@ export async function setupVite(server: Server, app: Express) {
 
   app.use(vite.middlewares);
 
-  app.use("/{*path}", async (req, res, next) => {
+  app.get("/", (_req, res) => {
+    res.redirect(302, "/colab/");
+  });
+
+  app.use(["/colab", "/colab/{*path}"], async (req, res, next) => {
     const url = req.originalUrl;
 
     try {
