@@ -49,7 +49,7 @@ O novo conteúdo fornecido descreve o Bronze como compacto **sem mesa de atendim
 
 Editar `client/src/config/siteConfig.ts`:
 
-- WhatsApp configurado: **(11) 97200-5055**, formato internacional `5511972005055`.
+- WhatsApp configurado: **(11) 99888-4465**, formato internacional `5511998884465`.
 - Mensagens específicas para cada chamada de WhatsApp.
 - `streetAddress`: substituir pelo endereço exato.
 - `hours`: inserir horários confirmados.
